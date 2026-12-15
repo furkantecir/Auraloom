@@ -1,0 +1,1055 @@
+/* ==========================================================================
+   AURALOOM — THEME 02: Cupid Rev 3 (Desktop Spicetify 2.46.7 / Spotify 1.3.13+)
+   Referans: Cupid Player — Retro Piksel Pencere Estetigi
+   Palet: Pembe (#F7D9DC), Krem (#FCEBEC), Bordo (#542134), Gece Erik (#2A1525),
+          Yildiz Sarisi (#F6DC78), Gul Vurgusu (#C9466B)
+   ========================================================================== */
+
+:root {
+  --cp-plum: #261221;
+  --cp-plum-bar: #210e1c;
+  --cp-plum-elevated: #381c30;
+  --cp-plum-hover: #47243d;
+  --cp-plum-border: #6b3854;
+  --cp-plum-ink: #fcecef;
+  --cp-plum-muted: #d7afc0;
+
+  --cp-blush: #f7d9dc;
+  --cp-cream: #fff3f4;
+  --cp-cream-soft: #f6dde0;
+  --cp-rose-border: #e2a2b0;
+  --cp-burgundy: #542134;
+  --cp-burgundy-muted: #84485c;
+
+  --cp-accent: #c9466b;
+  --cp-accent-hover: #a83355;
+  --cp-star: #f6dc78;
+  --cp-pixel-font: 'Silkscreen', 'Consolas', 'Courier New', monospace;
+  --cp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- 1. Temel Kabuk & Encore Degisken Kapsamlamasi ---------- */
+html,
+body {
+  font-family: 'SpotifyMixUI', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--cp-plum) !important;
+}
+
+.Root__top-container {
+  gap: 0 !important;
+  padding: 0 !important;
+  background-color: var(--cp-plum) !important;
+}
+
+/* Koyu Erik yuzeylerde acik krem yazi/ikon zorunlulugu (koyu-ustune-koyu yok) */
+.Root__globalNav,
+.Root__nav-bar,
+.Root__right-sidebar,
+.Root__now-playing-bar,
+.main-nowPlayingBar-container,
+.main-nowPlayingBar-nowPlayingBar,
+.main-contextMenu-tippy,
+.main-contextMenu-menu {
+  --spice-text: #fcecef;
+  --spice-subtext: #d7afc0;
+  --spice-main: #261221;
+  --spice-main-elevated: #381c30;
+  --spice-card: #381c30;
+  --text-base: #fcecef;
+  --text-subdued: #d7afc0;
+  --essential-base: #fcecef;
+  --essential-subdued: #d7afc0;
+  --background-base: #261221;
+  --background-elevated-base: #381c30;
+  --background-elevated-highlight: #47243d;
+  --background-tinted-base: rgba(252, 236, 239, 0.09);
+  --background-tinted-highlight: rgba(252, 236, 239, 0.16);
+  color: #fcecef !important;
+}
+
+/* Pembe-krem ana icerik yuzeyinde keskin bordo murekkep + narin nokta dokusu */
+.Root__main-view {
+  --spice-text: #542134;
+  --spice-subtext: #84485c;
+  --spice-main: #f6dde0;
+  --spice-main-elevated: #fff3f4;
+  --spice-card: #fff3f4;
+  --text-base: #542134;
+  --text-subdued: #84485c;
+  --essential-base: #542134;
+  --essential-subdued: #84485c;
+  --background-base: #f6dde0;
+  --background-elevated-base: #fff3f4;
+  --background-elevated-highlight: #ffffff;
+  --background-tinted-base: rgba(84, 33, 52, 0.07);
+  --background-tinted-highlight: rgba(84, 33, 52, 0.13);
+  background-color: var(--cp-cream-soft) !important;
+  background-image: radial-gradient(rgba(168, 51, 85, 0.12) 1.1px, transparent 1.1px) !important;
+  background-size: 18px 18px !important;
+  color: var(--cp-burgundy) !important;
+  border-radius: 0 !important;
+}
+
+/* ---------- 2. Ince, Keskin ve Ferah Ust Global Navigasyon ---------- */
+.Root__globalNav {
+  background-color: var(--cp-plum-bar) !important;
+  border-bottom: 1.5px solid rgba(226, 162, 176, 0.24) !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  padding: 4px 12px !important;
+  gap: 8px !important;
+}
+
+.Root__globalNav button.main-globalNav-navLink,
+.Root__globalNav a.main-globalNav-navLink,
+.Root__globalNav .main-globalNav-link-icon {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  min-height: 32px !important;
+  padding: 0 !important;
+  background-color: transparent !important;
+  color: var(--cp-plum-muted) !important;
+  border: 1.5px solid transparent !important;
+  border-radius: 7px !important;
+  box-shadow: none !important;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.Root__globalNav button.main-globalNav-navLink svg,
+.Root__globalNav a.main-globalNav-navLink svg,
+.Root__globalNav .main-globalNav-link-icon svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+.Root__globalNav button.main-globalNav-navLink:hover,
+.Root__globalNav a.main-globalNav-navLink:hover,
+.Root__globalNav .main-globalNav-link-icon:hover {
+  background-color: rgba(247, 217, 220, 0.11) !important;
+  border-color: rgba(247, 217, 220, 0.28) !important;
+  color: var(--cp-plum-ink) !important;
+}
+
+.Root__globalNav .main-globalNav-navLinkActive,
+.Root__globalNav button[aria-current="page"] {
+  background-color: rgba(247, 217, 220, 0.16) !important;
+  border-color: var(--cp-star) !important;
+  color: var(--cp-star) !important;
+}
+
+.Root__globalNav .main-globalNav-searchContainer,
+.Root__globalNav .main-globalNav-searchInputSection,
+.Root__globalNav .main-globalNav-searchSection {
+  min-height: 32px !important;
+  height: 32px !important;
+  display: flex;
+  align-items: center;
+}
+
+.Root__globalNav .main-globalNav-searchInputContainer {
+  height: 32px !important;
+  min-height: 32px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.Root__globalNav form[role="search"] {
+  height: 32px !important;
+  min-height: 32px !important;
+  background-color: rgba(56, 28, 48, 0.82) !important;
+  border: 1.5px solid rgba(226, 162, 176, 0.34) !important;
+  border-radius: 8px !important;
+  color: var(--cp-plum-ink) !important;
+  box-shadow: none !important;
+  overflow: hidden;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.Root__globalNav form[role="search"]:focus-within {
+  border-color: var(--cp-blush) !important;
+  background-color: var(--cp-plum-elevated) !important;
+}
+
+.Root__globalNav .main-topBar-searchBar,
+.Root__globalNav .main-globalNav-searchInputContainer input,
+.Root__globalNav input[type="search"] {
+  height: 30px !important;
+  min-height: 30px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  padding-block: 0 !important;
+  font-size: 13px !important;
+  color: var(--cp-plum-ink) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.Root__globalNav .main-globalNav-searchInputContainer input::placeholder,
+.Root__globalNav input[type="search"]::placeholder {
+  color: var(--cp-plum-muted) !important;
+}
+
+.Root__globalNav .main-globalNav-browseButtonWrapper button {
+  height: 28px !important;
+  min-height: 28px !important;
+}
+
+/* ---------- 3. Sol Kitaplik Kenar Cubugu ---------- */
+.Root__nav-bar {
+  background-color: var(--cp-plum) !important;
+  border-right: 1.5px solid rgba(226, 162, 176, 0.24);
+  border-radius: 0 !important;
+}
+
+.main-yourLibraryX-library,
+.main-yourLibraryX-libraryContainer,
+.main-yourLibraryX-entryPoints {
+  background-color: var(--cp-plum) !important;
+  border-radius: 0 !important;
+}
+
+.main-yourLibraryX-listItem,
+.main-yourLibraryX-libraryItemContainer {
+  border-radius: 7px;
+  border-left: 3px solid transparent;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.main-yourLibraryX-listItem:hover,
+.main-yourLibraryX-libraryItemContainer:hover {
+  background-color: var(--cp-plum-elevated) !important;
+}
+
+.main-yourLibraryX-listItem[aria-current="page"],
+.main-yourLibraryX-libraryItemContainer[aria-selected="true"] {
+  background-color: var(--cp-plum-elevated) !important;
+  border-left-color: var(--cp-star);
+}
+
+/* ---------- 4. Ana Sayfa & Retro Piksel Kartlar ---------- */
+.Root__main-view:has(.cp-canvas) {
+  background-color: var(--cp-plum) !important;
+  background-image: none !important;
+}
+
+.main-home-homeHeader,
+.main-entityHeader-backgroundColor,
+.main-entityHeader-overlay,
+.main-topBar-background,
+.main-topBar-container {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+.main-home-homeHeader {
+  display: none !important;
+}
+
+.main-view-container,
+.main-view-container__scroll-node,
+.main-view-container__scroll-node-child,
+.main-home-home,
+.main-home-content {
+  background-color: transparent !important;
+  color: var(--cp-burgundy) !important;
+}
+
+.main-shelf-title,
+.main-home-content h2 {
+  font-family: var(--cp-pixel-font);
+  letter-spacing: 0.01em;
+  color: var(--cp-burgundy) !important;
+}
+
+.main-shelf-title::before {
+  content: "♥ ";
+  color: var(--cp-accent);
+}
+
+.main-home-filterChipsSection button,
+.main-home-filterChipsContainer button {
+  border-radius: 7px !important;
+  border: 2px solid var(--cp-burgundy) !important;
+  background-color: var(--cp-cream) !important;
+  color: var(--cp-burgundy) !important;
+  font-family: var(--cp-pixel-font);
+  font-size: 11px !important;
+  box-shadow: 2px 2px 0 var(--cp-burgundy);
+}
+
+.main-home-filterChipsSection button[aria-checked="true"],
+.main-home-filterChipsContainer button[aria-checked="true"] {
+  background-color: var(--cp-burgundy) !important;
+  color: var(--cp-cream) !important;
+}
+
+.main-home-filterChipsSection button[aria-checked="true"] span,
+.main-home-filterChipsContainer button[aria-checked="true"] span {
+  color: var(--cp-cream) !important;
+}
+
+/* Retro piksel cerceveli kartlar */
+.main-card-card,
+.main-card-cardContainer {
+  background: linear-gradient(180deg, #fff5f6 0%, #fae4e7 100%) !important;
+  border: 2px solid var(--cp-burgundy) !important;
+  border-radius: 10px !important;
+  box-shadow: inset 0 1px 0 #ffffff, 3px 4px 0 rgba(84, 33, 52, 0.88) !important;
+  transition: transform 180ms var(--cp-ease), box-shadow 180ms var(--cp-ease), background-color 160ms ease !important;
+}
+
+.main-card-card:hover,
+.main-card-cardContainer:hover {
+  background: #ffffff !important;
+  transform: translate(-2px, -4px);
+  box-shadow: 5px 7px 0 var(--cp-burgundy) !important;
+}
+
+.main-cardImage-imageWrapper {
+  background-color: transparent !important;
+  border: 2px solid var(--cp-burgundy);
+  border-radius: 7px;
+  overflow: hidden;
+  box-shadow: 2px 2px 0 rgba(84, 33, 52, 0.25) !important;
+}
+
+.main-cardImage-image {
+  transition: transform 240ms var(--cp-ease);
+}
+
+.main-card-card:hover .main-cardImage-image,
+.main-card-cardContainer:hover .main-cardImage-image {
+  transform: scale(1.04);
+}
+
+/* Yuvarlak sanatci kartlari */
+.main-cardImage-imageWrapper:has(.main-cardImage-circular),
+.main-cardImage-circular {
+  border-radius: 50% !important;
+  background-color: transparent !important;
+}
+
+.main-cardImage-imageWrapper:has(.main-cardImage-circular) {
+  border: 2.5px solid var(--cp-burgundy);
+  padding: 2px;
+}
+
+.main-card-card:hover .main-cardImage-imageWrapper:has(.main-cardImage-circular) {
+  border-color: var(--cp-accent);
+}
+
+.main-playButton-PlayButton,
+.main-card-PlayButtonContainer button {
+  background: linear-gradient(180deg, #df537b 0%, #b83358 100%) !important;
+  color: #fff7f8 !important;
+  border: 2.5px solid var(--cp-burgundy) !important;
+  border-radius: 50% !important;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 2px 3px 0 var(--cp-burgundy);
+}
+
+.main-playButton-PlayButton:hover,
+.main-card-PlayButtonContainer button:hover {
+  background: linear-gradient(180deg, #eb5f87 0%, #c9466b 100%) !important;
+  transform: scale(1.06);
+}
+
+/* ---------- 5. Album, Calma Listesi ve Profil (Retro Piksel Pencere Yapisi) ---------- */
+.Root__main-view section > div[style*="background-color"]:not(.main-entityHeader-container):not([class*="image"]),
+.Root__main-view [class*="actionBarBackground"],
+.Root__main-view .main-actionBarBackground-background {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Hero Baslik Karti: Ust pembe retro baslik seritli yildizli erik penceresi */
+.main-entityHeader-container {
+  position: relative;
+  background-color: #32162b !important;
+  background-image:
+    radial-gradient(circle at 86% 26%, rgba(246, 220, 120, 0.2) 0%, transparent 32%),
+    radial-gradient(circle at 18% 82%, rgba(244, 155, 180, 0.16) 0%, transparent 40%),
+    radial-gradient(rgba(252, 235, 236, 0.14) 1px, transparent 1px),
+    linear-gradient(135deg, #2d1427 0%, #48223d 55%, #34172d 100%) !important;
+  background-size: 100% 100%, 100% 100%, 16px 16px, 100% 100% !important;
+  --spice-text: #fcecef;
+  --spice-subtext: #d7afc0;
+  --text-base: #fcecef;
+  --text-subdued: #d7afc0;
+  --essential-base: #fcecef;
+  color: var(--cp-plum-ink) !important;
+  margin: 12px 20px 0 20px !important;
+  padding: 50px 26px 24px 26px !important;
+  border-radius: 14px !important;
+  border: 2.5px solid var(--cp-burgundy) !important;
+  box-shadow:
+    inset 0 0 0 2px rgba(252, 235, 236, 0.14),
+    6px 7px 0 rgba(84, 33, 52, 0.92) !important;
+  overflow: hidden !important;
+}
+
+.main-entityHeader-container::before {
+  content: "♥  cupid • koleksiyon penceresi";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 28px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(180deg, #fae2e5 0%, #f2ccd3 100%);
+  border-bottom: 2px solid var(--cp-burgundy);
+  color: var(--cp-burgundy);
+  font-family: var(--cp-pixel-font);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.main-entityHeader-container::after {
+  content: "—   □   ×";
+  position: absolute;
+  top: 0;
+  right: 14px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  color: var(--cp-burgundy);
+  font-family: var(--cp-pixel-font);
+  font-size: 11px;
+  font-weight: 800;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.main-entityHeader-container h1 {
+  font-family: var(--cp-pixel-font);
+  letter-spacing: -0.02em;
+  text-shadow: 3px 3px 0 rgba(20, 8, 17, 0.6);
+}
+
+.main-entityHeader-container h1,
+.main-entityHeader-container span,
+.main-entityHeader-container a {
+  color: var(--cp-plum-ink) !important;
+}
+
+.main-entityHeader-imageContainer:not(:has(.main-entityHeader-circle)) {
+  border: 3px solid var(--cp-blush);
+  border-radius: 8px !important;
+  box-shadow: 5px 5px 0 #1b0a17;
+}
+
+.main-entityHeader-imageContainer:has(.main-entityHeader-circle),
+.main-entityHeader-imageContainer.main-entityHeader-circle {
+  border-radius: 50% !important;
+  border: 3px solid var(--cp-blush) !important;
+  box-shadow: 0 12px 26px rgba(24, 10, 20, 0.5) !important;
+  overflow: hidden !important;
+}
+
+/* Yuzen Retro Pembe Arac Cubugu (Oynat, Karistir, Indir, Ara) —
+   NOT: Spotify 1.3.13'te .main-actionBar-ActionBarContainer OverlayScrollbars kaydirma
+   kabina eslendigi icin yalnizca gercek .main-actionBar-ActionBarRow hedeflenir! */
+.Root__main-view .main-actionBar-ActionBarRow {
+  margin: 14px 20px 14px 20px !important;
+  padding: 12px 18px !important;
+  background: linear-gradient(180deg, #fff4f5 0%, #f9e1e5 100%) !important;
+  border: 2.5px solid var(--cp-burgundy) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 0 #ffffff, 4px 5px 0 rgba(84, 33, 52, 0.88) !important;
+}
+
+.Root__main-view section button[data-encore-id="buttonSecondary"] {
+  background: linear-gradient(180deg, #fff5f6 0%, #f7dce0 100%) !important;
+  border: 2px solid var(--cp-burgundy) !important;
+  color: var(--cp-burgundy) !important;
+  border-radius: 7px !important;
+  font-family: var(--cp-pixel-font);
+  font-size: 11px !important;
+  box-shadow: 2px 3px 0 var(--cp-burgundy);
+  transition: transform 110ms ease, background-color 140ms ease;
+}
+
+.Root__main-view section button[data-encore-id="buttonSecondary"]:hover {
+  background: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+/* Retro Krem Parca Listesi Penceresi (yalnizca ana icerikte, yan cubuklara bulasmaz) */
+.Root__main-view .main-trackList-trackList {
+  margin: 0 20px 28px 20px !important;
+  background: #fff4f5 !important;
+  border: 2.5px solid var(--cp-burgundy) !important;
+  border-radius: 12px !important;
+  box-shadow:
+    inset 0 0 0 2px #fbe2e6,
+    5px 6px 0 rgba(84, 33, 52, 0.88) !important;
+  padding: 0 12px 14px 12px !important;
+}
+
+.Root__main-view .main-trackList-trackListHeader {
+  margin: 0 -12px 8px -12px !important;
+  padding: 0 12px !important;
+  background: linear-gradient(180deg, #f8dce0 0%, #f2cbd2 100%) !important;
+  border-bottom: 2px solid var(--cp-burgundy) !important;
+  border-radius: 9px 9px 0 0 !important;
+}
+
+.main-trackList-trackListHeaderRow {
+  border-bottom: none !important;
+  font-family: var(--cp-pixel-font);
+  font-size: 10.5px !important;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cp-burgundy) !important;
+}
+
+.main-trackList-trackListRow {
+  border-bottom: 1px dashed rgba(201, 70, 107, 0.24);
+  border-left: 3px solid transparent;
+  border-radius: 8px !important;
+  transition: background-color 140ms ease, transform 160ms var(--cp-ease), border-color 140ms ease;
+}
+
+.main-trackList-trackListRow:hover {
+  background-color: #f9dfe4 !important;
+  transform: translateX(4px);
+  border-left-color: var(--cp-accent);
+}
+
+.main-trackList-rowImage {
+  border: 1.5px solid var(--cp-burgundy) !important;
+  border-radius: 5px !important;
+  box-shadow: 2px 2px 0 rgba(84, 33, 52, 0.26);
+}
+
+.main-trackList-trackListRow[aria-selected="true"] {
+  background-color: var(--cp-plum-elevated) !important;
+  border-left-color: var(--cp-star) !important;
+  --text-base: #fcecef;
+  --text-subdued: #d7afc0;
+  color: var(--cp-plum-ink) !important;
+  box-shadow: 3px 3px 0 rgba(84, 33, 52, 0.55);
+}
+
+.main-trackList-trackListRow[aria-selected="true"] a,
+.main-trackList-trackListRow[aria-selected="true"] span,
+.main-trackList-trackListRow[aria-selected="true"] div {
+  color: var(--cp-plum-ink) !important;
+}
+
+.main-trackList-trackListRow[aria-selected="true"] .main-trackList-number {
+  color: var(--cp-star) !important;
+}
+
+.main-trackList-rowAddToPlaylistButton,
+.main-trackList-rowMoreButton,
+.main-trackList-trackListRow button {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* ---------- 6. Sag Panel (Cupid Retro Piksel Mini-OS Yan Penceresi) ---------- */
+.Root__right-sidebar {
+  background-color: var(--cp-plum) !important;
+  background-image: radial-gradient(rgba(247, 217, 220, 0.1) 1.15px, transparent 1.15px) !important;
+  background-size: 20px 20px !important;
+  border-left: 2px solid rgba(226, 162, 176, 0.28) !important;
+  border-radius: 0 !important;
+}
+
+.main-nowPlayingView-panel,
+.main-nowPlayingView-container,
+.main-nowPlayingView-mainContainer,
+.main-nowPlayingView-mainContainerV2 {
+  background: transparent !important;
+}
+
+/* Sag panel ust baslik cubugu: Pembe retro pencere basligi (hem V1 hem V2 DOM uyumlu) */
+.main-nowPlayingView-headerContainerV2,
+.main-nowPlayingView-headerWrapper {
+  height: 42px !important;
+  min-height: 42px !important;
+  padding: 0 12px !important;
+  background: linear-gradient(180deg, #fae2e5 0%, #f3ccd3 100%) !important;
+  border: 2px solid var(--cp-burgundy) !important;
+  border-radius: 10px !important;
+  box-shadow: inset 0 1px 0 #ffffff, 3px 4px 0 #140610 !important;
+  --spice-text: #542134;
+  --spice-subtext: #84485c;
+  --text-base: #542134;
+  --text-subdued: #84485c;
+  --essential-base: #542134;
+  --essential-subdued: #84485c;
+  color: var(--cp-burgundy) !important;
+}
+
+.main-nowPlayingView-headerContainerV2 {
+  inset-block-start: 10px !important;
+  inset-inline: 12px !important;
+}
+
+.main-nowPlayingView-headerWrapper {
+  margin: 10px 12px 6px 12px !important;
+}
+
+.main-nowPlayingView-headerContainerV2 .main-nowPlayingView-headerWrapper {
+  margin: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.main-nowPlayingView-headerContainerV2 a,
+.main-nowPlayingView-headerContainerV2 span,
+.main-nowPlayingView-headerContainerV2 button,
+.main-nowPlayingView-headerContainerV2 svg,
+.main-nowPlayingView-headerWrapper a,
+.main-nowPlayingView-headerWrapper span,
+.main-nowPlayingView-headerWrapper button,
+.main-nowPlayingView-headerWrapper svg {
+  color: var(--cp-burgundy) !important;
+}
+
+.main-nowPlayingView-headerText {
+  font-family: var(--cp-pixel-font) !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.02em;
+}
+
+/* Album kapagi: Polaroid / Retro Piksel Cerceve */
+.main-nowPlayingView-coverArtContainer {
+  padding: 8px !important;
+  background: linear-gradient(180deg, #fff3f4 0%, #f6d5da 100%) !important;
+  border: 2.5px solid var(--cp-burgundy) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 0 #ffffff, 5px 6px 0 #140610 !important;
+  overflow: hidden !important;
+}
+
+.main-nowPlayingView-coverArtContainer img {
+  border: 2px solid var(--cp-burgundy) !important;
+  border-radius: 7px !important;
+}
+
+/* Sarki adi + sanatci etiketi: Retro Pembe Bilgi Plaketi */
+.main-nowPlayingView-contextItemInfo {
+  margin-top: 10px !important;
+  padding: 12px 14px !important;
+  background: linear-gradient(180deg, #fff3f4 0%, #f7d9dc 100%) !important;
+  border: 2.5px solid var(--cp-burgundy) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 0 #ffffff, 4px 5px 0 #140610 !important;
+  --spice-text: #542134;
+  --spice-subtext: #84485c;
+  --text-base: #542134;
+  --text-subdued: #84485c;
+  --essential-base: #542134;
+  --essential-subdued: #84485c;
+  color: var(--cp-burgundy) !important;
+}
+
+.main-nowPlayingView-contextItemInfo a,
+.main-nowPlayingView-contextItemInfo span,
+.main-nowPlayingView-contextItemInfo div {
+  color: var(--cp-burgundy) !important;
+}
+
+.main-nowPlayingView-contextItemInfo a[data-testid="context-item-link"] {
+  font-family: var(--cp-pixel-font);
+  font-size: 16px !important;
+  font-weight: 800 !important;
+}
+
+.main-nowPlayingView-contextItemInfo a[data-testid="context-item-info-artist"] {
+  color: var(--cp-burgundy-muted) !important;
+  font-weight: 600 !important;
+}
+
+.main-nowPlayingView-contextItemInfo button svg {
+  color: var(--cp-burgundy) !important;
+}
+
+/* Sag panel kartlari (Sarki sozleri, Sanatci hakkinda, Siradaki): Pembe sapkali retro pencere */
+.main-nowPlayingView-section {
+  background: linear-gradient(180deg, #3c1d33 0%, #2b1325 100%) !important;
+  border: 2.5px solid var(--cp-rose-border) !important;
+  border-top: 8px solid var(--cp-blush) !important;
+  border-radius: 12px !important;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(252, 235, 236, 0.09),
+    5px 6px 0 #140610 !important;
+  overflow: hidden !important;
+}
+
+.main-nowPlayingView-sectionHeader {
+  font-family: var(--cp-pixel-font) !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.04em;
+  color: var(--cp-blush) !important;
+}
+
+.main-nowPlayingView-section button[data-encore-id="buttonSecondary"],
+.main-nowPlayingView-section button[data-encore-id="buttonPrimary"] {
+  background: linear-gradient(180deg, #fae2e5 0%, #f2c3cc 100%) !important;
+  color: var(--cp-burgundy) !important;
+  border: 2px solid var(--cp-burgundy) !important;
+  border-radius: 7px !important;
+  font-family: var(--cp-pixel-font) !important;
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  box-shadow: 2px 3px 0 #140610 !important;
+}
+
+.main-nowPlayingView-section button[data-encore-id="buttonSecondary"] span,
+.main-nowPlayingView-section button[data-encore-id="buttonPrimary"] span {
+  background: transparent !important;
+  color: var(--cp-burgundy) !important;
+}
+
+.main-nowPlayingView-section button[data-encore-id="buttonSecondary"]:hover,
+.main-nowPlayingView-section button[data-encore-id="buttonPrimary"]:hover {
+  background: #fff4f5 !important;
+  transform: translateY(-1px);
+}
+
+.main-nowPlayingView-aboutArtist {
+  background: linear-gradient(180deg, #3c1d33 0%, #2b1325 100%) !important;
+}
+
+/* ---------- 6B. Tam Ekran & Onizleme Sarki Sozleri (Cupid Yildizli Gece) ---------- */
+[style*="--lyrics-color-background"] {
+  --lyrics-color-background: #261221 !important;
+  --lyrics-color-active: #f6dc78 !important;
+  --lyrics-color-passed: #f7d9dc !important;
+  --lyrics-color-inactive: #a3788e !important;
+  --lyrics-color-messaging: #f7d9dc !important;
+}
+
+.Root__main-view:has(.lyrics-lyricsContent-text) {
+  background-color: #261221 !important;
+  background-image: none !important;
+}
+
+.Root__main-view:has(.lyrics-lyricsContent-text) [style*="--lyrics-color-background"] {
+  background-color: #261221 !important;
+  background-image:
+    radial-gradient(circle at 82% 20%, rgba(246, 220, 120, 0.14) 0%, transparent 38%),
+    radial-gradient(rgba(247, 217, 220, 0.13) 1.2px, transparent 1.2px),
+    linear-gradient(180deg, #261221 0%, #34182d 100%) !important;
+  background-size: 100% 100%, 22px 22px, 100% 100% !important;
+}
+
+.Root__main-view .lyrics-lyricsContent-text {
+  letter-spacing: -0.01em;
+  line-height: 1.42;
+}
+
+/* ---------- 7. Cupid Retro Piksel Alt Oynatici Bar + Yildiz Ilerleme Cubugu ---------- */
+.Root__now-playing-bar {
+  background-color: var(--cp-plum-bar) !important;
+  --progress-bar-color: #f49bb4;
+  --progress-bar-active-fg-color: #f6dc78;
+  --progress-bar-bg-color: #4f2b44;
+  --fg-color: #f49bb4;
+  --bg-color: #4f2b44;
+  --volume-slider-background: #4f2b44;
+  --toggle-button-active-color: #f6dc78;
+  border-top: 2px solid rgba(226, 162, 176, 0.55);
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.main-nowPlayingBar-nowPlayingBar {
+  background: var(--cp-plum-bar) !important;
+  height: 68px !important;
+  min-height: 68px !important;
+  padding: 0 14px 0 0 !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.cp-player-heart-square {
+  width: 60px;
+  height: 100%;
+  background: linear-gradient(180deg, #fae2e5 0%, #f2c9d0 100%);
+  color: var(--cp-burgundy);
+  border: none;
+  border-right: 2px solid var(--cp-burgundy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-right: 12px;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.cp-player-heart-square:hover {
+  background: #fff4f5;
+  color: var(--cp-accent);
+}
+
+.main-nowPlayingBar-center .player-controls {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.main-nowPlayingBar-center .player-controls__buttons {
+  margin-bottom: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+}
+
+/* Temiz Cupid piksel Play/Pause butonu (icteki beyaz daire tasmasi sifirlandi) */
+.main-nowPlayingBar-center .player-controls__buttons [data-testid="control-button-playpause"] {
+  background: linear-gradient(180deg, #fce5e8 0%, #f2c3cc 100%) !important;
+  color: var(--cp-burgundy) !important;
+  border: 2px solid var(--cp-burgundy) !important;
+  border-radius: 8px !important;
+  width: 36px !important;
+  height: 30px !important;
+  min-width: 36px !important;
+  padding: 0 !important;
+  box-shadow: inset 0 1px 0 #ffffff, 2px 2px 0 #140610 !important;
+}
+
+.main-nowPlayingBar-center .player-controls__buttons [data-testid="control-button-playpause"] > span,
+.main-nowPlayingBar-center .player-controls__buttons [data-testid="control-button-playpause"] span {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+.main-nowPlayingBar-center .player-controls__buttons [data-testid="control-button-playpause"] svg {
+  fill: var(--cp-burgundy) !important;
+  color: var(--cp-burgundy) !important;
+}
+
+/* Alt bar sag taraf ikonlari (sozler, sira, cihaz, ses) her zaman net ve okunabilir */
+.main-nowPlayingBar-right button,
+.main-nowPlayingBar-right button svg {
+  color: #e6bfce !important;
+  opacity: 1 !important;
+}
+
+.main-nowPlayingBar-right button:hover,
+.main-nowPlayingBar-right button:hover svg {
+  color: #fcecef !important;
+}
+
+.main-nowPlayingBar-right button[aria-pressed="true"],
+.main-nowPlayingBar-right button[aria-pressed="true"] svg,
+.main-nowPlayingBar-right button[data-active="true"],
+.main-nowPlayingBar-right button[data-active="true"] svg {
+  color: var(--cp-star) !important;
+}
+
+/* Yildiz imlecli Cupid ilerleme cubugu */
+.cp-live-star-host {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 460px;
+}
+
+.cp-live-star-time {
+  font-family: var(--cp-pixel-font);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: var(--cp-plum-muted) !important;
+  min-width: 32px;
+}
+
+.cp-live-star-track {
+  position: relative;
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: #4b2841;
+  border: 1.5px solid #8a5172;
+  cursor: pointer;
+}
+
+.cp-live-star-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #d96688 0%, #f4a7bc 100%);
+}
+
+.cp-live-star-thumb {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  transform: translate(-50%, -50%);
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 0 #261221);
+}
+
+body.cp-has-star-bar .playback-bar {
+  display: none !important;
+}
+
+/* ---------- 8. Ayarlar & Tema Secici Modal (Cupid Piksel Tarzi) ---------- */
+.x-settings-row {
+  background-color: var(--cp-cream);
+  border: 2px solid var(--cp-rose-border);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.smt-switcher-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1.5px solid rgba(247, 217, 220, 0.36);
+  background: rgba(56, 28, 48, 0.9);
+  color: var(--cp-plum-ink);
+  font-family: var(--cp-pixel-font);
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: none;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.smt-switcher-trigger:hover {
+  border-color: var(--cp-star);
+  background: var(--cp-plum-hover);
+}
+
+.smt-quick-toggle {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 7px !important;
+  border: 1.5px solid rgba(247, 217, 220, 0.36) !important;
+  background: rgba(56, 28, 48, 0.9) !important;
+  color: var(--cp-plum-ink) !important;
+  font-size: 12px !important;
+}
+
+.smt-switcher-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--cp-star);
+}
+
+.smt-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(24, 10, 20, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.smt-modal-panel {
+  width: 100%;
+  max-width: 540px;
+  background: var(--cp-blush);
+  color: var(--cp-burgundy);
+  border: 3px solid var(--cp-burgundy);
+  border-radius: 12px;
+  box-shadow: 6px 6px 0 #1a0b16;
+  overflow: hidden;
+}
+
+.smt-modal-head {
+  background: var(--cp-plum-elevated);
+  color: var(--cp-plum-ink);
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--cp-burgundy);
+  font-family: var(--cp-pixel-font);
+}
+
+.smt-modal-body {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.smt-theme-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 7px;
+  border: 2px solid var(--cp-rose-border);
+  background: var(--cp-cream);
+  color: var(--cp-burgundy);
+  text-align: left;
+  cursor: pointer;
+}
+
+.smt-theme-option.smt-is-selected {
+  border: 2px solid var(--cp-burgundy);
+  background: #ffffff;
+  box-shadow: 3px 3px 0 var(--cp-burgundy);
+}
+
+.smt-theme-option.smt-is-disabled {
+  opacity: 0.8;
+  color: var(--cp-burgundy);
+  cursor: not-allowed;
+}
+
+.smt-badge {
+  font-family: var(--cp-pixel-font);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 4px;
+  background: var(--cp-plum-elevated);
+  color: var(--cp-plum-ink);
+}
+
+.smt-badge.smt-badge-crimson {
+  background: var(--cp-accent);
+  color: #fff7f8;
+}
+
+.smt-cmd-box {
+  background: var(--cp-plum);
+  color: var(--cp-plum-ink);
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 2px solid var(--cp-burgundy);
+  font-family: Consolas, monospace;
+  font-size: 11.5px;
+}

@@ -1,0 +1,54 @@
+{
+  "id": "cupid",
+  "revision": "01",
+  "name": "Cupid",
+  "reference": "Cupid Player",
+  "status": "implemented_pending_approval",
+  "architecture": "hybrid_custom_app_and_full_shell_theme",
+  "surfaces": {
+    "blushWindow": {
+      "base": "#F7D9DC",
+      "elevated": "#FCEBEC",
+      "card": "#F5CDD2",
+      "borderInner": "#E6A8B4",
+      "borderOuter": "#5C2A3B",
+      "ink": "#542134",
+      "muted": "#8A4E62"
+    },
+    "twilightPlum": {
+      "base": "#2A1525",
+      "elevated": "#381C30",
+      "card": "#44233B",
+      "border": "#6B3854",
+      "ink": "#FCECEF",
+      "muted": "#CFA4B4"
+    },
+    "roomScene": {
+      "wall": "#6E3A54",
+      "desk": "#874D64",
+      "nightSky": "#2A274A",
+      "moonStar": "#F6DC78",
+      "tulipPink": "#F28AA8",
+      "turntableBody": "#F5CFD4"
+    }
+  },
+  "accent": {
+    "primary": "#C9466B",
+    "hover": "#A83355",
+    "starGold": "#F6DC78",
+    "ribbonPink": "#F4A4B8",
+    "onAccent": "#FFF7F8"
+  },
+  "typography": {
+    "pixelDisplay": "'Silkscreen', 'Courier New', 'Lucida Console', monospace",
+    "ui": "'SpotifyMixUI', 'Segoe UI', system-ui, -apple-system, sans-serif",
+    "numericFeatures": "tabular-nums"
+  },
+  "motion": {
+    "microTransitionMs": 140,
+    "turntableSpinWhenPlaying": true,
+    "pixelPressShiftPx": 2,
+    "neonGlow": false,
+    "glassmorphism": false
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "id": "vinyl",
+  "revision": "01",
+  "name": "Vinyl",
+  "reference": "VinylList",
+  "status": "revision_01_pending_approval",
+  "architecture": "hybrid_custom_app_and_full_shell_theme",
+  "surfaces": {
+    "charcoal": {
+      "rail": "#0F1114",
+      "base": "#131518",
+      "elevated": "#1B1E23",
+      "hover": "#22262D",
+      "border": "#262A31",
+      "watermark": "#1B1E23",
+      "ink": "#F2EDE4",
+      "muted": "#8F8B83"
+    },
+    "cream": {
+      "base": "#E6DFD1",
+      "elevated": "#EDE7DA",
+      "pill": "#FFFFFF",
+      "border": "#D2C9B8",
+      "divider": "#CFC6B4",
+      "ink": "#141619",
+      "muted": "#686257"
+    }
+  },
+  "accent": {
+    "primary": "#C82B2B",
+    "hover": "#A82222",
+    "onAccent": "#FAF8F4",
+    "usageRule": "Strictly limited to tiny active play marker, progress fill, active heart, and subtle dial indicator. No wide burgundy bands or colored cards."
+  },
+  "vinylRecord": {
+    "desktopHomeDiameterPx": 430,
+    "compactDiameterPx": 295,
+    "discBase": "#0B0C0E",
+    "grooveRing": "#191B20",
+    "tonearmSteel": "#D4D1CA",
+    "spinningVinyl": false
+  },
+  "layout": {
+    "leftRailPx": 56,
+    "compactRailPx": 48,
+    "diagonalSplitDeg": 103,
+    "diagonalSplitStopPct": 47.2,
+    "bottomPlayerHeightPx": 64,
+    "albumDossierLeftPct": 39,
+    "albumTracklistRightPct": 61
+  },
+  "typography": {
+    "ui": "'SpotifyMixUI', 'Segoe UI', system-ui, -apple-system, sans-serif",
+    "display": "'SpotifyMixUITitle', 'SpotifyMixUI', 'Segoe UI', system-ui, sans-serif",
+    "numericFeatures": "tabular-nums"
+  },
+  "motion": {
+    "microTransitionMs": 150,
+    "tonearmTransitionMs": 220,
+    "spinningVinylWhenPlaying": true,
+    "liveAudioWaveWhenPlaying": true,
+    "infiniteCarousel": false,
+    "neonGlow": false
+  }
+}

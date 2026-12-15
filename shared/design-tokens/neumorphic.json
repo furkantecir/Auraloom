@@ -1,0 +1,42 @@
+{
+  "id": "neumorphic",
+  "name": "Neumorphic",
+  "reference": "Neumorphic Player",
+  "status": "ready",
+  "platformPriority": "android-first",
+  "palette": {
+    "mintCanvas": "#D6E0DC",
+    "sageSurface": "#DCE5E1",
+    "sageElevated": "#E4ECE9",
+    "sageBar": "#CED9D4",
+    "sageRecessed": "#C9D4CF",
+    "softShadowDark": "#AEBCB6",
+    "softShadowLight": "#F3F8F6",
+    "charcoalInk": "#23302C",
+    "mutedSage": "#4C625B",
+    "sageAccent": "#4B6E64",
+    "sageAccentActive": "#3A5A51",
+    "sageProgress": "#6D837D",
+    "onAccent": "#F1F7F4",
+    "pineDark": "#1B2522",
+    "pineElevated": "#24322E",
+    "pineInk": "#E6F0EC",
+    "pineMuted": "#9FB5AD",
+    "mintGlow": "#7CA698"
+  },
+  "shadows": {
+    "raised": "-6px -6px 14px rgba(245, 250, 248, 0.85), 7px 7px 16px rgba(139, 157, 150, 0.42)",
+    "raisedSubtle": "-4px -4px 10px rgba(245, 250, 248, 0.8), 4px 4px 10px rgba(139, 157, 150, 0.34)",
+    "recessed": "inset 5px 5px 12px rgba(137, 155, 148, 0.46), inset -5px -5px 12px rgba(248, 253, 251, 0.9)"
+  },
+  "typography": {
+    "display": "'SpotifyMixUI', 'Segoe UI', system-ui, sans-serif",
+    "body": "'SpotifyMixUI', 'Segoe UI', system-ui, sans-serif"
+  },
+  "radii": {
+    "slab": 32,
+    "card": 18,
+    "button": 14,
+    "pill": 999
+  }
+}

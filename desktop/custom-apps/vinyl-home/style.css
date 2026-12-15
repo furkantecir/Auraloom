@@ -1,0 +1,735 @@
+/* ==========================================================================
+   AURALOOM — Spicetify Custom App: vinyl-home (Revision 01.2 — Live Polish)
+   Container-query tabanli tam ekran VinylList kompozisyonu:
+   Sol Kitaplik acik (~1000px) veya kapali (~1340px) fark etmeksizin mukemmel oran.
+   ========================================================================== */
+
+.vh-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: calc(100vh - 122px);
+  overflow: hidden;
+  container-type: inline-size;
+  container-name: vinylstage;
+  background: linear-gradient(
+    103deg,
+    #131518 0%,
+    #131518 47.4%,
+    #e6dfd1 47.46%,
+    #e6dfd1 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: 'SpotifyMixUI', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* Ust Editorial Header */
+.vh-topbar {
+  position: relative;
+  z-index: 12;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 20px 34px 0 34px;
+}
+
+.vh-brand-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vh-brand-wordmark {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #f2ede4;
+  text-transform: lowercase;
+  padding-right: 72px;
+}
+
+.vh-top-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  color: #141619;
+}
+
+.vh-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(20, 22, 25, 0.06);
+  border: 1px solid rgba(20, 22, 25, 0.14);
+  font-size: 11px;
+  font-weight: 700;
+  color: #141619;
+}
+
+.vh-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c82b2b;
+}
+
+.vh-root.vh-is-paused .vh-status-dot {
+  background: #686257;
+}
+
+/* Ana 3 Bolgeli VinylList Sahnesi */
+.vh-stage {
+  position: relative;
+  z-index: 6;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(250px, 34%) 400px minmax(265px, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 6px 34px 20px 38px;
+}
+
+/* ---------- SOL CHARCOAL ALANI ---------- */
+.vh-left {
+  position: relative;
+  z-index: 15;
+  min-width: 0;
+  color: #f2ede4;
+  display: flex;
+  flex-direction: column;
+  padding-right: 10px;
+}
+
+.vh-filter-tabs {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.vh-filter-tab {
+  background: transparent;
+  border: none;
+  padding: 0 0 4px 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #7c808a;
+  cursor: pointer;
+  border-bottom: 1.5px solid transparent;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.vh-filter-tab:hover {
+  color: #f2ede4;
+}
+
+.vh-filter-tab.vh-is-active {
+  color: #f2ede4;
+  border-bottom-color: #c82b2b;
+}
+
+.vh-profile-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.vh-profile-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 5px;
+  object-fit: cover;
+  border: 1px solid #2b3038;
+  background: #1b1e23;
+  flex-shrink: 0;
+}
+
+.vh-profile-name-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #f2ede4;
+}
+
+.vh-pro-tag {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: #c82b2b;
+  color: #faf8f4;
+}
+
+.vh-profile-sub {
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7c808a;
+  margin-top: 2px;
+}
+
+.vh-side-watermark-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin: 0 0 -10px 0;
+}
+
+.vh-side-watermark {
+  font-size: 68px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+  color: #1d2027;
+  user-select: none;
+  pointer-events: none;
+}
+
+.vh-tracklist {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vh-track-row {
+  display: grid;
+  grid-template-columns: 22px 38px 14px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px 9px 10px;
+  border: none;
+  background: transparent;
+  color: #f2ede4;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: background-color 150ms ease;
+}
+
+.vh-track-row:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.vh-track-row.vh-is-active {
+  background: #1c1f26;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
+}
+
+.vh-t-num {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: #7c808a;
+  font-weight: 600;
+}
+
+.vh-track-row.vh-is-active .vh-t-num {
+  color: #f2ede4;
+}
+
+.vh-t-thumb {
+  width: 38px;
+  height: 38px;
+  border-radius: 3px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #1b1e23;
+}
+
+.vh-t-tri {
+  font-size: 8.5px;
+  color: #7c808a;
+  text-align: center;
+}
+
+.vh-track-row.vh-is-active .vh-t-tri {
+  color: #c82b2b;
+}
+
+.vh-t-meta {
+  min-width: 0;
+}
+
+.vh-t-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #f2ede4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vh-t-artist {
+  font-size: 10.5px;
+  color: #8f939d;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vh-t-dur {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: #8f939d;
+  font-weight: 600;
+}
+
+.vh-track-row.vh-is-active .vh-t-dur {
+  color: #f2ede4;
+}
+
+/* ---------- ORTA ANITSAL PLAK VE TONEARM (CALARKEN GERCEKCI 33 RPM DONUS) ---------- */
+@keyframes vh-vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vh-center {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.vh-platter-ring {
+  position: relative;
+  width: 392px;
+  height: 392px;
+  border-radius: 50%;
+  background: #0b0c0e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow:
+    30px 26px 54px rgba(15, 17, 20, 0.42),
+    -10px 8px 26px rgba(0, 0, 0, 0.55);
+}
+
+/* Sabit isik yansimasi: plak donerken isik acisi fiziksel plak gibi sabit kalir */
+.vh-platter-ring::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 22deg,
+    transparent 0deg 34deg,
+    rgba(255, 255, 255, 0.14) 68deg,
+    rgba(255, 255, 255, 0.03) 96deg,
+    transparent 125deg 210deg,
+    rgba(255, 255, 255, 0.12) 248deg,
+    rgba(255, 255, 255, 0.02) 275deg,
+    transparent 305deg 360deg
+  );
+  pointer-events: none;
+  z-index: 4;
+}
+
+.vh-vinyl-disc {
+  position: relative;
+  width: 368px;
+  height: 368px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, transparent 0 34%, rgba(255, 255, 255, 0.06) 34.4%, transparent 34.9%),
+    radial-gradient(circle at center, transparent 0 58%, rgba(255, 255, 255, 0.05) 58.3%, transparent 58.8%),
+    radial-gradient(circle at center, transparent 0 79%, rgba(255, 255, 255, 0.05) 79.3%, transparent 79.8%),
+    repeating-radial-gradient(
+      circle at center,
+      #0a0b0d 0px,
+      #0a0b0d 1.6px,
+      #181b21 2.2px,
+      #0c0d10 3px
+    );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: vh-vinyl-spin 11s linear infinite;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+/* Duraklatildiginda plak tam bulundugu acida durur (sifir sicrama) */
+.vh-root.vh-is-paused .vh-vinyl-disc {
+  animation-play-state: paused;
+}
+
+/* Plak uzerinde donusu gozle gorulur kilan cok ince oluk izi */
+.vh-vinyl-disc::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(242, 237, 228, 0.06) 0deg 16deg,
+    transparent 24deg 180deg,
+    rgba(242, 237, 228, 0.04) 186deg 202deg,
+    transparent 210deg 360deg
+  );
+  pointer-events: none;
+}
+
+.vh-vinyl-label {
+  position: relative;
+  z-index: 3;
+  width: 126px;
+  height: 126px;
+  border-radius: 50%;
+  background: #15171b;
+  border: 7px solid #101215;
+  box-shadow: inset 0 0 0 1px rgba(242, 237, 228, 0.16);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vh-vinyl-label img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vh-vinyl-spindle {
+  position: absolute;
+  z-index: 5;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #e6dfd1;
+  border: 2.5px solid #0b0c0e;
+}
+
+.vh-tonearm-svg {
+  position: absolute;
+  top: -18px;
+  left: 52%;
+  transform: translateX(-14%) rotate(2deg);
+  transform-origin: 140px 62px;
+  width: 196px;
+  height: 308px;
+  z-index: 10;
+  pointer-events: none;
+  filter: drop-shadow(10px 14px 16px rgba(0, 0, 0, 0.52));
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vh-root.vh-is-paused .vh-tonearm-svg {
+  transform: translateX(-14%) rotate(-14deg);
+}
+
+/* ---------- SAG WARM CREAM EDITORYAL ALAN ---------- */
+.vh-right {
+  position: relative;
+  z-index: 8;
+  min-width: 0;
+  padding-left: 22px;
+  color: #141619;
+  display: flex;
+  flex-direction: column;
+}
+
+.vh-cover-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.vh-cover-tile {
+  width: 92px;
+  height: 92px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #ede7da;
+  opacity: 0.56;
+  flex-shrink: 0;
+  border: 1px solid rgba(20, 22, 25, 0.14);
+  padding: 0;
+  cursor: pointer;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.vh-cover-tile:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.vh-cover-tile.vh-is-primary {
+  width: 106px;
+  height: 106px;
+  opacity: 1;
+  padding: 3px;
+  background: #ffffff;
+  border: 1px solid rgba(20, 22, 25, 0.28);
+  box-shadow: 0 16px 32px rgba(19, 21, 24, 0.22);
+}
+
+.vh-cover-tile.vh-is-faint {
+  opacity: 0.3;
+}
+
+.vh-cover-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vh-artist-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #6f685c;
+  margin-bottom: 4px;
+}
+
+.vh-album-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.vh-album-title-group {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 1;
+}
+
+.vh-album-title {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+  color: #141619;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.vh-heart-outline {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(20, 22, 25, 0.22);
+  background: transparent;
+  color: #141619;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.vh-heart-outline.vh-is-liked {
+  color: #c82b2b;
+  border-color: #c82b2b;
+}
+
+.vh-counter {
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #141619;
+  white-space: nowrap;
+  padding-top: 3px;
+}
+
+.vh-meta-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  margin: 8px 0 12px 0;
+  border-top: 1px solid rgba(20, 22, 25, 0.12);
+  border-bottom: 1px solid rgba(20, 22, 25, 0.12);
+  font-size: 11px;
+  color: #5e584e;
+}
+
+.vh-meta-cell strong {
+  display: block;
+  font-size: 12px;
+  color: #141619;
+  font-weight: 700;
+}
+
+.vh-info-heading {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5e584e;
+  margin-bottom: 4px;
+}
+
+.vh-info-copy {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #5e584e;
+  margin: 0 0 20px 0;
+  max-width: 330px;
+}
+
+.vh-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.vh-btn-white-pill {
+  padding: 11px 30px;
+  border-radius: 999px;
+  border: 1px solid rgba(20, 22, 25, 0.1);
+  background: #ffffff;
+  color: #141619;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(19, 21, 24, 0.12);
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.vh-btn-white-pill:hover {
+  background: #faf8f4;
+  transform: translateY(-1px);
+}
+
+.vh-btn-text-link {
+  padding: 9px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #141619;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.vh-btn-text-link:hover {
+  color: #c82b2b;
+  border-color: rgba(20, 22, 25, 0.14);
+}
+
+/* ---------- CONTAINER QUERY UYARLAMASI (Sol Kitaplik acikken ~950-1120px) ---------- */
+@container vinylstage (max-width: 1140px) {
+  .vh-stage {
+    grid-template-columns: minmax(220px, 34%) 310px minmax(245px, 1fr);
+    gap: 10px;
+    padding: 4px 24px 14px 26px;
+  }
+
+  .vh-platter-ring {
+    width: 304px;
+    height: 304px;
+  }
+
+  .vh-vinyl-disc {
+    width: 286px;
+    height: 286px;
+  }
+
+  .vh-vinyl-label {
+    width: 98px;
+    height: 98px;
+    border-width: 6px;
+  }
+
+  .vh-tonearm-svg {
+    top: -14px;
+    width: 126px;
+    height: 214px;
+    transform-origin: 96px 14px;
+  }
+
+  .vh-side-watermark {
+    font-size: 52px;
+  }
+
+  .vh-right {
+    padding-left: 14px;
+  }
+
+  .vh-cover-tile.vh-is-primary {
+    width: 88px;
+    height: 88px;
+  }
+
+  .vh-cover-tile {
+    width: 78px;
+    height: 78px;
+  }
+
+  .vh-cover-tile.vh-is-faint {
+    display: none;
+  }
+
+  .vh-album-title {
+    font-size: 17px;
+  }
+}
+
+@container vinylstage (max-width: 880px) {
+  .vh-stage {
+    grid-template-columns: minmax(195px, 36%) 240px minmax(215px, 1fr);
+    padding: 4px 16px 12px 18px;
+  }
+
+  .vh-platter-ring {
+    width: 236px;
+    height: 236px;
+  }
+
+  .vh-vinyl-disc {
+    width: 222px;
+    height: 222px;
+  }
+
+  .vh-vinyl-label {
+    width: 78px;
+    height: 78px;
+    border-width: 5px;
+  }
+
+  .vh-tonearm-svg {
+    top: -10px;
+    width: 102px;
+    height: 174px;
+  }
+
+  .vh-brand-wordmark {
+    padding-right: 40px;
+  }
+}

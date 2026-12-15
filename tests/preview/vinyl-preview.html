@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="tr" class="encore-dark-theme encore-layout-themes">
+<head>
+  <meta charset="UTF-8" />
+  <title>Spotify Desktop & Android — Vinyl Önizleme</title>
+  <link rel="stylesheet" href="../../desktop/themes/Vinyl/user.css" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; }
+    .Root__top-container {
+      display: grid;
+      width: 100%;
+      height: 100vh;
+      grid-template-areas:
+        "global-nav global-nav global-nav"
+        "left-sidebar main-view right-sidebar"
+        "now-playing-bar now-playing-bar now-playing-bar";
+      grid-template-columns: 280px 1fr 290px;
+      grid-template-rows: 52px 1fr 76px;
+    }
+    .Root__globalNav {
+      grid-area: global-nav;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .main-globalNav-historyButtonsWrapper,
+    .main-globalNav-contentRight {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .main-globalNav-navLink,
+    .main-globalNav-historyButtonsWrapper button {
+      height: 32px;
+      padding: 0 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .main-globalNav-searchInputContainer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 34px;
+      width: 340px;
+      padding: 0 14px;
+      font-size: 12.5px;
+    }
+    .main-userWidget-box {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .Root__nav-bar {
+      grid-area: left-sidebar;
+      padding: 14px 10px;
+      overflow-y: auto;
+    }
+    .main-yourLibraryX-header {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 6px 10px 12px 10px;
+      text-transform: uppercase;
+    }
+    .main-yourLibraryX-listItem {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+    }
+    .main-yourLibraryX-listItem img {
+      width: 36px;
+      height: 36px;
+      border-radius: 4px;
+      object-fit: cover;
+    }
+    .Root__main-view {
+      grid-area: main-view;
+      overflow-y: auto;
+    }
+    .main-view-container__scroll-node-child {
+      padding-bottom: 24px;
+    }
+    .smt-preview-section {
+      padding: 0 24px 24px 24px;
+    }
+    .main-home-filterChipsContainer {
+      display: flex;
+      gap: 8px;
+      padding: 0 24px 16px 24px;
+    }
+    .main-home-filterChipsContainer button {
+      padding: 6px 14px;
+      font-size: 12px;
+    }
+    .main-shelf-shelfGrid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .main-card-card {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .main-card-card img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+    .main-card-cardTitle {
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .main-cardSubHeader-text {
+      font-size: 11.5px;
+    }
+    .main-entityHeader-container {
+      display: flex;
+      align-items: flex-end;
+      gap: 24px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    .main-entityHeader-imageContainer {
+      width: 156px;
+      height: 156px;
+      flex-shrink: 0;
+    }
+    .main-entityHeader-imageContainer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .main-trackList-trackList {
+      padding: 0 24px;
+    }
+    .main-trackList-trackListHeaderRow,
+    .main-trackList-trackListRow {
+      display: grid;
+      grid-template-columns: 36px 1fr 160px 64px;
+      align-items: center;
+      padding: 9px 12px;
+      font-size: 13px;
+    }
+    .Root__right-sidebar {
+      grid-area: right-sidebar;
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .main-nowPlayingView-section {
+      padding: 12px;
+    }
+    .Root__now-playing-bar {
+      grid-area: now-playing-bar;
+      display: flex;
+      align-items: center;
+    }
+    .main-nowPlayingBar-nowPlayingBar {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.1fr 1.2fr 0.9fr;
+      align-items: center;
+      gap: 12px;
+    }
+    .main-nowPlayingBar-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .player-controls__buttons {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .player-controls__buttons button {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .playback-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+    }
+    .playback-bar-track {
+      flex: 1;
+      height: 4px;
+      border-radius: 999px;
+      background: #23272f;
+      overflow: hidden;
+    }
+    .playback-bar__progress-bar-fg {
+      width: 48%;
+      height: 100%;
+    }
+    .main-nowPlayingBar-right {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+    }
+    .main-nowPlayingBar-extraControls button {
+      width: 28px;
+      height: 28px;
+      background: transparent;
+      color: #f4efe6;
+      border: 1px solid #2a2e35;
+      border-radius: 50%;
+      font-size: 11px;
+    }
+    /* Responsive preview adjustment */
+    @media (max-width: 1100px) {
+      .Root__top-container {
+        grid-template-columns: 220px 1fr;
+      }
+      .Root__right-sidebar { display: none; }
+      .main-shelf-shelfGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    /* Android mockup frame */
+    .android-shell {
+      width: 412px;
+      height: 915px;
+      position: relative;
+      overflow: hidden;
+      background: #131518;
+      color: #e6dfd1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+    .android-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('../../android/assets/vinyl-bg.png');
+      background-size: cover;
+      background-position: center;
+    }
+    .android-scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.50); /* Morphe ThemeBackground.SCRIM = 0x80000000 */
+    }
+    .android-content {
+      position: relative;
+      z-index: 2;
+      padding: 18px 18px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div id="app-root"></div>
+
+  <script>
+    function svgCover(bg, accent, label) {
+      return "data:image/svg+xml;utf8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">' +
+        '<rect width="160" height="160" fill="' + bg + '"/>' +
+        '<circle cx="80" cy="80" r="56" fill="' + accent + '" opacity="0.9"/>' +
+        '<rect x="20" y="20" width="120" height="120" fill="none" stroke="#FAF7F2" stroke-width="3" opacity="0.5"/>' +
+        '<text x="80" y="88" text-anchor="middle" fill="#FAF7F2" font-family="Segoe UI,sans-serif" font-weight="800" font-size="20">' + label + '</text>' +
+        '</svg>'
+      );
+    }
+
+    var ART_1 = svgCover("#231517", "#D42A2A", "LZ IV");
+    var ART_2 = svgCover("#2B2620", "#8D6E48", "HOTH");
+    var ART_3 = svgCover("#182128", "#4A6E82", "PG");
+    var ART_4 = svgCover("#1E1D1B", "#7A5248", "DSOTM");
+
+    var params = new URLSearchParams(window.location.search);
+    var view = params.get("view") || "home";
+    var openModal = params.get("modal") === "1";
+
+    window.localStorage.setItem("smt:locale", "tr-TR");
+    window.localStorage.setItem("smt:activeTheme", "vinyl");
+    window.localStorage.setItem("smt:vinylShowcaseCollapsed", view === "album" ? "1" : "0");
+
+    // Mock Spotify Player state for deterministic verification
+    var mockTracks = [
+      { uri: "spotify:track:1", duration: { milliseconds: 168000 }, metadata: { title: "Good Times Bad Times", artist_name: "Led Zeppelin", album_title: "Mothership", album_year: "2007", image_xlarge_url: ART_1 } },
+      { uri: "spotify:track:2", duration: { milliseconds: 388000 }, metadata: { title: "Dazed and Confused", artist_name: "Led Zeppelin", album_title: "Led Zeppelin I", album_year: "1969", image_xlarge_url: ART_2 } },
+      { uri: "spotify:track:3", duration: { milliseconds: 296000 }, metadata: { title: "Black Dog", artist_name: "Led Zeppelin", album_title: "Led Zeppelin IV", album_year: "1971", image_xlarge_url: ART_3 } },
+      { uri: "spotify:track:4", duration: { milliseconds: 354000 }, metadata: { title: "All Of My Love", artist_name: "Led Zeppelin", album_title: "In Through the Out Door", album_year: "1979", image_xlarge_url: ART_4 } }
+    ];
+
+    var currentIdx = 1;
+    var playing = true;
+    var liked = true;
+    var listeners = { songchange: [], onplaypause: [] };
+
+    window.Spicetify = {
+      LocalStorage: {
+        get: function (k) { return window.localStorage.getItem(k); },
+        set: function (k, v) { window.localStorage.setItem(k, v); }
+      },
+      Platform: {
+        History: { push: function () {} },
+        UserAPI: { _user: { displayName: "Deniz Kaya (46)", images: [{ url: ART_1 }] } }
+      },
+      Queue: {
+        get nextTracks() {
+          return mockTracks.filter(function (_, i) { return i !== currentIdx; }).map(function (t) { return { contextTrack: t }; });
+        }
+      },
+      Player: {
+        get data() {
+          return {
+            item: mockTracks[currentIdx],
+            isPaused: !playing,
+            context: { metadata: { context_description: "Mothership, efsanevi rock grubu Led Zeppelin'in en seçkin stüdyo kayıtlarını tek bir plak koleksiyonunda bir araya getirir." } }
+          };
+        },
+        isPlaying: function () { return playing; },
+        getHeart: function () { return liked; },
+        togglePlay: function () {
+          playing = !playing;
+          listeners.onplaypause.forEach(function (fn) { fn(); });
+        },
+        toggleHeart: function () { liked = !liked; },
+        playUri: function (uri) {
+          var idx = mockTracks.findIndex(function (t) { return t.uri === uri; });
+          if (idx >= 0) currentIdx = idx;
+          listeners.songchange.forEach(function (fn) { fn(); });
+        },
+        addEventListener: function (ev, fn) { if (listeners[ev]) listeners[ev].push(fn); },
+        formatTime: function (ms) {
+          var s = Math.floor(ms / 1000);
+          return Math.floor(s / 60) + ":" + (s % 60 < 10 ? "0" : "") + (s % 60);
+        }
+      },
+      Menu: { Item: function () { return { register: function () {} }; } },
+      PopupModal: { display: function () {} },
+      showNotification: function () {}
+    };
+
+    var appRoot = document.getElementById("app-root");
+
+    if (view === "android") {
+      appRoot.innerHTML =
+        '<div class="android-shell">' +
+        '  <div class="android-bg"></div>' +
+        '  <div class="android-scrim"></div>' +
+        '  <div class="android-content">' +
+        '    <div style="display:flex;justify-content:space-between;align-items:center;">' +
+        '      <div style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#B4ABA0;">Android · Morphe v1.4.0</div>' +
+        '      <div style="padding:4px 10px;border-radius:999px;background:#20242B;font-size:11px;font-weight:700;">Vinyl Obsidian</div>' +
+        '    </div>' +
+        '    <div style="display:flex;gap:8px;">' +
+        '      <span style="padding:6px 14px;border-radius:999px;background:#D42A2A;color:#FAF7F2;font-size:12px;font-weight:700;">Tümü</span>' +
+        '      <span style="padding:6px 14px;border-radius:999px;background:rgba(32,36,43,0.85);color:#E6DFD1;font-size:12px;">Müzik</span>' +
+        '      <span style="padding:6px 14px;border-radius:999px;background:rgba(32,36,43,0.85);color:#E6DFD1;font-size:12px;">Çalma Listeleri</span>' +
+        '    </div>' +
+        '    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">' +
+        '      <div style="background:rgba(32,36,43,0.72);border-radius:8px;padding:8px;display:flex;align-items:center;gap:10px;"><img src="' + ART_1 + '" style="width:42px;height:42px;border-radius:4px;"/><span style="font-size:12px;font-weight:700;">Beğenilen Şarkılar</span></div>' +
+        '      <div style="background:rgba(32,36,43,0.72);border-radius:8px;padding:8px;display:flex;align-items:center;gap:10px;"><img src="' + ART_2 + '" style="width:42px;height:42px;border-radius:4px;"/><span style="font-size:12px;font-weight:700;">Gece Plakları</span></div>' +
+        '      <div style="background:rgba(32,36,43,0.72);border-radius:8px;padding:8px;display:flex;align-items:center;gap:10px;"><img src="' + ART_3 + '" style="width:42px;height:42px;border-radius:4px;"/><span style="font-size:12px;font-weight:700;">Klasik Rock</span></div>' +
+        '      <div style="background:rgba(32,36,43,0.72);border-radius:8px;padding:8px;display:flex;align-items:center;gap:10px;"><img src="' + ART_4 + '" style="width:42px;height:42px;border-radius:4px;"/><span style="font-size:12px;font-weight:700;">Akustik Seçki</span></div>' +
+        '    </div>' +
+        '    <div style="background:rgba(27,30,35,0.86);border:1px solid #2A2E35;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;margin-top:auto;">' +
+        '      <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#B4ABA0;"><span>ŞU AN ÇALIYOR</span><span>9.2.4.2644</span></div>' +
+        '      <img src="' + ART_1 + '" style="width:100%;aspect-ratio:1;border-radius:10px;border:1px solid #2A2E35;"/>' +
+        '      <div style="display:flex;justify-content:space-between;align-items:center;">' +
+        '        <div><div style="font-size:17px;font-weight:800;color:#E6DFD1;">Dazed and Confused</div><div style="font-size:13px;color:#B4ABA0;">Led Zeppelin</div></div>' +
+        '        <span style="width:32px;height:32px;border-radius:50%;background:#D42A2A;color:#FAF7F2;display:inline-flex;align-items:center;justify-content:center;">♥</span>' +
+        '      </div>' +
+        '      <div><div style="height:4px;border-radius:999px;background:#484D56;overflow:hidden;"><div style="width:58%;height:100%;background:#D42A2A;"></div></div>' +
+        '      <div style="display:flex;justify-content:space-between;font-size:11px;color:#B4ABA0;margin-top:4px;font-variant-numeric:tabular-nums;"><span>3:44</span><span>6:28</span></div></div>' +
+        '      <div style="display:flex;justify-content:space-around;align-items:center;padding-top:4px;">' +
+        '        <span style="color:#B4ABA0;">⇄</span><span>⏮</span>' +
+        '        <span style="width:52px;height:52px;border-radius:50%;background:#D42A2A;color:#FAF7F2;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;">❚❚</span>' +
+        '        <span>⏭</span><span style="color:#D42A2A;">↻</span>' +
+        '      </div>' +
+        '    </div>' +
+        '    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;font-size:11px;color:#B4ABA0;border-top:1px solid #2A2E35;padding-top:10px;">' +
+        '      <div style="color:#E6DFD1;font-weight:700;">Ana Sayfa</div><div>Arama</div><div>Kitaplığım</div>' +
+        '    </div>' +
+        '  </div>' +
+        '</div>';
+    } else {
+      var albumContent =
+        '<div class="main-entityHeader-container">' +
+        '  <div class="main-entityHeader-imageContainer"><img src="' + ART_1 + '" alt="" /></div>' +
+        '  <div>' +
+        '    <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#5A554C;">ALBÜM · 2007</div>' +
+        '    <h1 style="margin:6px 0 8px 0;font-size:32px;font-weight:800;">Mothership (Remastered)</h1>' +
+        '    <div style="font-size:13px;color:#5A554C;">Led Zeppelin · 4 parça · 20 dk 06 sn</div>' +
+        '  </div>' +
+        '</div>' +
+        '<div class="main-trackList-trackList">' +
+        '  <div class="main-trackList-trackListHeaderRow"><span>#</span><span>Başlık</span><span>Albüm</span><span style="text-align:right;">Süre</span></div>' +
+        mockTracks.map(function (t, i) {
+          var sel = i === currentIdx ? ' aria-selected="true"' : '';
+          return '<div class="main-trackList-trackListRow"' + sel + '>' +
+            '<span class="main-trackList-number">' + (i + 1) + '</span>' +
+            '<div><div class="main-trackList-rowMainContentTitle" style="font-weight:700;">' + t.metadata.title + '</div>' +
+            '<div class="main-trackList-rowMainContentSubTitle" style="font-size:11.5px;opacity:0.75;">' + t.metadata.artist_name + '</div></div>' +
+            '<span>' + t.metadata.album_title + '</span>' +
+            '<span class="main-trackList-duration" style="text-align:right;font-variant-numeric:tabular-nums;">' + window.Spicetify.Player.formatTime(t.duration.milliseconds) + '</span>' +
+            '</div>';
+        }).join("") +
+        '</div>';
+
+      var homeContent =
+        '<div class="main-home-filterChipsContainer">' +
+        '  <button aria-checked="true">Tümü</button>' +
+        '  <button aria-checked="false">Müzik</button>' +
+        '  <button aria-checked="false">Albümler</button>' +
+        '  <button aria-checked="false">Koleksiyon</button>' +
+        '</div>' +
+        '<div class="smt-preview-section">' +
+        '  <h2 style="margin:0 0 14px 0;font-size:18px;font-weight:800;">Senin İçin Seçilen Plaklar</h2>' +
+        '  <div class="main-shelf-shelfGrid">' +
+        mockTracks.map(function (t) {
+          return '<div class="main-card-card"><img src="' + t.metadata.image_xlarge_url + '" alt="" />' +
+            '<div class="main-card-cardTitle">' + t.metadata.album_title + '</div>' +
+            '<div class="main-cardSubHeader-text">' + t.metadata.artist_name + ' · ' + t.metadata.album_year + '</div></div>';
+        }).join("") +
+        '  </div>' +
+        '</div>';
+
+      appRoot.innerHTML =
+        '<div class="Root__top-container">' +
+        '  <header class="Root__globalNav">' +
+        '    <div class="main-globalNav-historyButtonsWrapper">' +
+        '      <button type="button">‹</button><button type="button">›</button>' +
+        '      <button type="button" class="main-globalNav-navLink main-globalNav-navLinkActive">Ana Sayfa</button>' +
+        '    </div>' +
+        '    <div class="main-globalNav-searchInputContainer"><span>🔍</span><span class="main-globalNav-searchInputText">Ne dinlemek istersin?</span></div>' +
+        '    <div class="main-globalNav-contentRight"><div class="main-userWidget-box">Deniz Kaya</div></div>' +
+        '  </header>' +
+        '  <aside class="Root__nav-bar">' +
+        '    <div class="main-yourLibraryX-library">' +
+        '      <div class="main-yourLibraryX-header">Kitaplığın</div>' +
+        '      <div class="main-yourLibraryX-listItem smt-is-active"><img src="' + ART_1 + '" alt="" /><div><div style="font-weight:700;">A Yüzü Koleksiyonu</div><div style="font-size:11px;color:#9E998F;">Çalma Listesi · 46 parça</div></div></div>' +
+        '      <div class="main-yourLibraryX-listItem"><img src="' + ART_2 + '" alt="" /><div><div style="font-weight:700;">Beğenilen Şarkılar</div><div style="font-size:11px;color:#9E998F;">Çalma Listesi · 184 parça</div></div></div>' +
+        '      <div class="main-yourLibraryX-listItem"><img src="' + ART_3 + '" alt="" /><div><div style="font-weight:700;">Gece Seansı</div><div style="font-size:11px;color:#9E998F;">Albüm · Led Zeppelin</div></div></div>' +
+        '      <div class="main-yourLibraryX-listItem"><img src="' + ART_4 + '" alt="" /><div><div style="font-weight:700;">Akustik Arşiv</div><div style="font-size:11px;color:#9E998F;">Klasör · 12 albüm</div></div></div>' +
+        '    </div>' +
+        '  </aside>' +
+        '  <main class="Root__main-view">' +
+        '    <div class="main-view-container__scroll-node-child">' +
+        (view === "album" ? albumContent : homeContent) +
+        '    </div>' +
+        '  </main>' +
+        '  <aside class="Root__right-sidebar">' +
+        '    <div class="main-nowPlayingView-section">' +
+        '      <div style="font-size:11px;color:#9E998F;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Şu An Çalıyor</div>' +
+        '      <img src="' + ART_2 + '" style="width:100%;border-radius:6px;margin-bottom:8px;" />' +
+        '      <div style="font-size:14px;font-weight:800;">Dazed and Confused</div>' +
+        '      <div style="font-size:12px;color:#9E998F;">Led Zeppelin · Mothership</div>' +
+        '    </div>' +
+        '    <div class="main-nowPlayingView-section">' +
+        '      <div style="font-size:11px;color:#9E998F;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Sıradaki</div>' +
+        '      <div class="main-nowPlayingView-queueItem"><div style="font-size:12px;font-weight:700;">Black Dog</div><div style="font-size:11px;color:#9E998F;">Led Zeppelin</div></div>' +
+        '      <div class="main-nowPlayingView-queueItem"><div style="font-size:12px;font-weight:700;">All Of My Love</div><div style="font-size:11px;color:#9E998F;">Led Zeppelin</div></div>' +
+        '    </div>' +
+        '  </aside>' +
+        '  <footer class="Root__now-playing-bar">' +
+        '    <div class="main-nowPlayingBar-nowPlayingBar">' +
+        '      <div class="main-nowPlayingBar-left">' +
+        '        <img class="main-nowPlayingWidget-coverArt" src="' + ART_2 + '" style="width:44px;height:44px;" alt="" />' +
+        '        <div class="main-nowPlayingWidget-trackInfo"><div style="font-size:12.5px;font-weight:700;">Dazed and Confused</div><div style="font-size:11px;color:#9E998F;">Led Zeppelin</div></div>' +
+        '      </div>' +
+        '      <div class="main-nowPlayingBar-center">' +
+        '        <div class="player-controls__buttons"><button>⏮</button><button aria-label="Duraklat">❚❚</button><button>⏭</button></div>' +
+        '        <div class="playback-bar"><span>3:07</span><div class="playback-bar-track"><div class="playback-bar__progress-bar-fg"></div></div><span>6:28</span></div>' +
+        '      </div>' +
+        '      <div class="main-nowPlayingBar-right">' +
+        '        <div class="main-nowPlayingBar-extraControls"><button>☰</button> <button class="smt-player-active-ring" aria-pressed="true">🔊</button></div>' +
+        '      </div>' +
+        '    </div>' +
+        '  </footer>' +
+        '</div>';
+    }
+  </script>
+  <script src="../../desktop/themes/Vinyl/theme.js"></script>
+  <script src="../../desktop/extensions/theme-switcher.js"></script>
+  <script>
+    if (openModal) {
+      window.addEventListener("DOMContentLoaded", function () {
+        var trig = document.getElementById("smt-switcher-trigger");
+        if (trig) trig.click();
+      });
+    }
+  </script>
+</body>
+</html>

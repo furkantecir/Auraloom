@@ -1,0 +1,926 @@
+/* ==========================================================================
+   AURALOOM — THEME 03: Neumorphic (Desktop Spicetify 2.46.7 / Spotify 1.3.13+)
+   Referans: Neumorphic Player — Mint & Adacayi Yumusak Yuzeyler
+   Palet: Mint Zemin (#D6E0DC), Adacayi Yuzey (#DCE5E1), Kabartma Acik (#F3F8F6),
+          Yumusak Golge (#AEBCB6), Koyu Ardic (#23302C), Adacayi Vurgu (#43665C)
+   ========================================================================== */
+
+:root {
+  --nm-canvas: #d6e0dc;
+  --nm-surface: #dce5e1;
+  --nm-elevated: #e4ece9;
+  --nm-bar: #ced9d4;
+  --nm-recessed: #c9d4cf;
+  --nm-border-light: rgba(255, 255, 255, 0.56);
+  --nm-border-dark: rgba(112, 132, 125, 0.24);
+
+  --nm-ink: #23302c;
+  --nm-muted: #4c625b;
+  --nm-accent: #43665c;
+  --nm-accent-hover: #35544b;
+  --nm-progress: #6b817b;
+
+  --nm-pine: #22302c;
+  --nm-pine-elevated: #2b3c37;
+  --nm-pine-ink: #e8f1ed;
+  --nm-pine-muted: #a6bbb3;
+
+  --nm-shadow-raised: -5px -5px 12px rgba(246, 252, 250, 0.82), 6px 6px 14px rgba(139, 157, 150, 0.36);
+  --nm-shadow-soft: -3px -3px 8px rgba(246, 252, 250, 0.78), 4px 4px 10px rgba(139, 157, 150, 0.3);
+  --nm-shadow-inset: inset 3px 3px 7px rgba(137, 155, 148, 0.42), inset -3px -3px 7px rgba(248, 253, 251, 0.88);
+  --nm-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- 1. Temel Kabuk & Encore Degisken Kapsamlamasi ---------- */
+html,
+body {
+  color-scheme: light;
+  font-family: 'SpotifyMixUI', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--nm-canvas) !important;
+  color: var(--nm-ink) !important;
+}
+
+.Root__top-container {
+  gap: 0 !important;
+  padding: 0 !important;
+  background-color: var(--nm-canvas) !important;
+}
+
+/* Acik adacayi kabukta her yuzeyde net koyu ardic metin/ikon */
+.Root__globalNav,
+.Root__nav-bar,
+.Root__main-view,
+.Root__right-sidebar,
+.Root__now-playing-bar,
+.main-nowPlayingBar-container,
+.main-nowPlayingBar-nowPlayingBar {
+  --spice-text: #23302c;
+  --spice-subtext: #4c625b;
+  --spice-main: #d6e0dc;
+  --spice-main-elevated: #e4ece9;
+  --spice-card: #e0e9e5;
+  --text-base: #23302c;
+  --text-subdued: #4c625b;
+  --essential-base: #23302c;
+  --essential-subdued: #4c625b;
+  --background-base: #d6e0dc;
+  --background-elevated-base: #e4ece9;
+  --background-elevated-highlight: #edf4f1;
+  --background-tinted-base: rgba(35, 48, 44, 0.06);
+  --background-tinted-highlight: rgba(35, 48, 44, 0.12);
+  color: var(--nm-ink) !important;
+}
+
+/* Acilir baglam menuleri okunakli yumusak yuzey */
+.main-contextMenu-tippy,
+.main-contextMenu-menu {
+  --spice-text: #23302c;
+  --spice-subtext: #4c625b;
+  --text-base: #23302c;
+  --text-subdued: #4c625b;
+  --essential-base: #23302c;
+  --background-elevated-base: #e4ece9;
+  --background-elevated-highlight: #d2ded9;
+  background-color: var(--nm-elevated) !important;
+  border: 1px solid var(--nm-border-light);
+  box-shadow: var(--nm-shadow-raised);
+  color: var(--nm-ink) !important;
+}
+
+/* ---------- 2. Ince ve Ferah Ust Global Navigasyon (48px) ---------- */
+.Root__globalNav {
+  background-color: var(--nm-bar) !important;
+  border-bottom: 1px solid var(--nm-border-dark) !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  padding: 4px 12px !important;
+  gap: 8px !important;
+}
+
+.Root__globalNav button.main-globalNav-navLink,
+.Root__globalNav a.main-globalNav-navLink,
+.Root__globalNav .main-globalNav-link-icon {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  min-height: 32px !important;
+  padding: 0 !important;
+  background-color: transparent !important;
+  color: var(--nm-muted) !important;
+  border: 1px solid transparent !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  transition: background-color 140ms ease, box-shadow 140ms ease, color 140ms ease;
+}
+
+.Root__globalNav button.main-globalNav-navLink svg,
+.Root__globalNav a.main-globalNav-navLink svg,
+.Root__globalNav .main-globalNav-link-icon svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+.Root__globalNav button.main-globalNav-navLink:hover,
+.Root__globalNav a.main-globalNav-navLink:hover,
+.Root__globalNav .main-globalNav-link-icon:hover {
+  background-color: var(--nm-surface) !important;
+  box-shadow: var(--nm-shadow-soft) !important;
+  color: var(--nm-ink) !important;
+}
+
+.Root__globalNav .main-globalNav-navLinkActive,
+.Root__globalNav button[aria-current="page"] {
+  background-color: var(--nm-surface) !important;
+  box-shadow: var(--nm-shadow-inset) !important;
+  color: var(--nm-accent) !important;
+}
+
+.Root__globalNav .main-globalNav-searchContainer,
+.Root__globalNav .main-globalNav-searchInputSection,
+.Root__globalNav .main-globalNav-searchSection {
+  min-height: 32px !important;
+  height: 32px !important;
+  display: flex;
+  align-items: center;
+}
+
+.Root__globalNav .main-globalNav-searchInputContainer {
+  height: 32px !important;
+  min-height: 32px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.Root__globalNav form[role="search"] {
+  height: 32px !important;
+  min-height: 32px !important;
+  background-color: var(--nm-canvas) !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  border-radius: 999px !important;
+  box-shadow: var(--nm-shadow-inset) !important;
+  color: var(--nm-ink) !important;
+  overflow: hidden;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.Root__globalNav form[role="search"]:focus-within {
+  border-color: var(--nm-accent) !important;
+  background-color: var(--nm-elevated) !important;
+}
+
+.Root__globalNav .main-topBar-searchBar,
+.Root__globalNav .main-globalNav-searchInputContainer input,
+.Root__globalNav input[type="search"] {
+  height: 30px !important;
+  min-height: 30px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  padding-block: 0 !important;
+  font-size: 13px !important;
+  color: var(--nm-ink) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.Root__globalNav .main-globalNav-searchInputContainer input::placeholder,
+.Root__globalNav input[type="search"]::placeholder {
+  color: var(--nm-muted) !important;
+}
+
+.Root__globalNav .main-globalNav-browseButtonWrapper button {
+  height: 28px !important;
+  min-height: 28px !important;
+}
+
+/* ---------- 3. Sol Kitaplik Kenar Cubugu ---------- */
+.Root__nav-bar {
+  background-color: var(--nm-bar) !important;
+  border-right: 1px solid var(--nm-border-dark) !important;
+  border-radius: 0 !important;
+}
+
+.main-yourLibraryX-library,
+.main-yourLibraryX-libraryContainer,
+.main-yourLibraryX-entryPoints {
+  background-color: var(--nm-bar) !important;
+  border-radius: 0 !important;
+}
+
+.main-yourLibraryX-listItem,
+.main-yourLibraryX-libraryItemContainer {
+  border-radius: 12px;
+  border-left: 3px solid transparent;
+  transition: background-color 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+
+.main-yourLibraryX-listItem:hover,
+.main-yourLibraryX-libraryItemContainer:hover {
+  background-color: var(--nm-surface) !important;
+  box-shadow: var(--nm-shadow-soft);
+}
+
+.main-yourLibraryX-listItem[aria-current="page"],
+.main-yourLibraryX-libraryItemContainer[aria-selected="true"] {
+  background-color: var(--nm-canvas) !important;
+  box-shadow: var(--nm-shadow-inset);
+  border-left-color: var(--nm-accent);
+}
+
+/* ---------- 4. Ana Icerik & Dengeli Yumusak Kartlar ---------- */
+.Root__main-view {
+  background-color: var(--nm-canvas) !important;
+  border-radius: 0 !important;
+}
+
+.main-home-homeHeader,
+.main-entityHeader-backgroundColor,
+.main-entityHeader-overlay,
+.main-topBar-background,
+.main-topBar-container {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+.main-home-homeHeader {
+  display: none !important;
+}
+
+.main-view-container,
+.main-view-container__scroll-node,
+.main-view-container__scroll-node-child,
+.main-home-home,
+.main-home-content {
+  background-color: transparent !important;
+  color: var(--nm-ink) !important;
+}
+
+.main-home-filterChipsSection button,
+.main-home-filterChipsContainer button {
+  border-radius: 999px !important;
+  border: 1px solid var(--nm-border-light) !important;
+  background-color: var(--nm-surface) !important;
+  color: var(--nm-ink) !important;
+  box-shadow: var(--nm-shadow-soft);
+  transition: box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.main-home-filterChipsSection button[aria-checked="true"],
+.main-home-filterChipsContainer button[aria-checked="true"] {
+  background-color: var(--nm-accent) !important;
+  border-color: var(--nm-accent) !important;
+  color: #f3f8f6 !important;
+  box-shadow: none;
+}
+
+.main-home-filterChipsSection button[aria-checked="true"] span,
+.main-home-filterChipsContainer button[aria-checked="true"] span {
+  color: #f3f8f6 !important;
+}
+
+/* Dengeli kabartmali kartlar (asiri golge yok, yuksek netlik) */
+.main-card-card,
+.main-card-cardContainer {
+  background: linear-gradient(145deg, #e2ebe7 0%, #d5dfdb 100%) !important;
+  border: 1px solid var(--nm-border-light) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--nm-shadow-soft) !important;
+  transition: transform 180ms var(--nm-ease), box-shadow 180ms var(--nm-ease) !important;
+}
+
+.main-card-card:hover,
+.main-card-cardContainer:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--nm-shadow-raised) !important;
+}
+
+.main-cardImage-imageWrapper {
+  background-color: transparent !important;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 14px rgba(35, 48, 44, 0.14) !important;
+}
+
+.main-cardImage-image {
+  transition: transform 240ms var(--nm-ease);
+}
+
+.main-card-card:hover .main-cardImage-image,
+.main-card-cardContainer:hover .main-cardImage-image {
+  transform: scale(1.03);
+}
+
+/* Yuvarlak sanatci kartlari (sifir koyu kare) */
+.main-cardImage-imageWrapper:has(.main-cardImage-circular),
+.main-cardImage-circular {
+  border-radius: 50% !important;
+  background-color: transparent !important;
+}
+
+.main-cardImage-imageWrapper:has(.main-cardImage-circular) {
+  padding: 4px;
+  background-color: var(--nm-canvas) !important;
+  box-shadow: var(--nm-shadow-inset) !important;
+}
+
+.main-playButton-PlayButton,
+.main-card-PlayButtonContainer button {
+  background-color: var(--nm-accent) !important;
+  color: #f3f8f6 !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: 50% !important;
+  box-shadow: 0 6px 14px rgba(35, 48, 44, 0.24);
+}
+
+.main-playButton-PlayButton:hover,
+.main-card-PlayButtonContainer button:hover {
+  background-color: var(--nm-accent-hover) !important;
+  transform: scale(1.05);
+}
+
+/* ---------- 5. Album, Calma Listesi ve Profil (Yumusak Yuzey + Cam Hero) ---------- */
+.Root__main-view section > div[style*="background-color"]:not(.main-entityHeader-container):not([class*="image"]),
+.Root__main-view [class*="actionBarBackground"],
+.Root__main-view .main-actionBarBackground-background {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Hero Baslik Karti: Acik gun isigi alan yumusak kabartmali adacayi sahnesi
+   (Vinyl'in koyu antasitinden ve Cupid'in koyu erik penceresinden tamamen ayri!) */
+.main-entityHeader-container {
+  background: linear-gradient(145deg, #e7f0ec 0%, #d2ddd8 100%) !important;
+  --spice-text: #23302c;
+  --spice-subtext: #4c625b;
+  --text-base: #23302c;
+  --text-subdued: #4c625b;
+  --essential-base: #23302c;
+  color: var(--nm-ink) !important;
+  margin: 14px 20px 0 20px !important;
+  padding: 36px 26px 26px 26px !important;
+  border-radius: 28px !important;
+  border: 1px solid rgba(255, 255, 255, 0.68) !important;
+  box-shadow: var(--nm-shadow-raised) !important;
+  overflow: hidden !important;
+}
+
+.main-entityHeader-container h1,
+.main-entityHeader-container span,
+.main-entityHeader-container a {
+  color: var(--nm-ink) !important;
+}
+
+.main-entityHeader-imageContainer:not(:has(.main-entityHeader-circle)) {
+  border: 4px solid rgba(246, 252, 250, 0.72);
+  border-radius: 20px !important;
+  box-shadow: 0 12px 24px rgba(35, 48, 44, 0.18);
+}
+
+.main-entityHeader-imageContainer:has(.main-entityHeader-circle),
+.main-entityHeader-imageContainer.main-entityHeader-circle {
+  border-radius: 50% !important;
+  border: 4px solid rgba(246, 252, 250, 0.78) !important;
+  box-shadow: 0 12px 24px rgba(35, 48, 44, 0.18) !important;
+  overflow: hidden !important;
+}
+
+/* Gercek Aksiyon Cubugu Satiri (OverlayScrollbars cakismasi yok!) */
+.Root__main-view .main-actionBar-ActionBarRow {
+  margin: 14px 20px 14px 20px !important;
+  padding: 12px 18px !important;
+  background: linear-gradient(145deg, #e1eae6 0%, #d4deda 100%) !important;
+  border: 1px solid var(--nm-border-light) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--nm-shadow-soft) !important;
+}
+
+.Root__main-view section button[data-encore-id="buttonSecondary"] {
+  background: var(--nm-surface) !important;
+  border: 1px solid var(--nm-border-light) !important;
+  color: var(--nm-ink) !important;
+  border-radius: 999px !important;
+  box-shadow: var(--nm-shadow-soft);
+}
+
+.Root__main-view section button[data-encore-id="buttonSecondary"]:hover {
+  background: var(--nm-elevated) !important;
+}
+
+/* Yumusak Kabartmali Parca Listesi Karti */
+.Root__main-view .main-trackList-trackList {
+  margin: 0 20px 28px 20px !important;
+  background: var(--nm-surface) !important;
+  border: 1px solid var(--nm-border-light) !important;
+  border-radius: 22px !important;
+  box-shadow: var(--nm-shadow-soft) !important;
+  padding: 6px 12px 16px 12px !important;
+}
+
+.Root__main-view .main-trackList-trackListHeader {
+  margin: 0 -12px 8px -12px !important;
+  padding: 0 14px !important;
+  background: var(--nm-bar) !important;
+  border-bottom: 1px solid var(--nm-border-dark) !important;
+  border-radius: 20px 20px 0 0 !important;
+}
+
+.main-trackList-trackListHeaderRow {
+  border-bottom: none !important;
+  font-size: 11px !important;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--nm-muted) !important;
+}
+
+.main-trackList-trackListRow {
+  border-bottom: 1px solid rgba(112, 132, 125, 0.14);
+  border-left: 3px solid transparent;
+  border-radius: 12px !important;
+  transition: background-color 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+}
+
+.main-trackList-trackListRow:hover {
+  background-color: var(--nm-elevated) !important;
+  border-left-color: var(--nm-accent);
+}
+
+.main-trackList-rowImage {
+  border-radius: 8px !important;
+  box-shadow: 0 3px 8px rgba(35, 48, 44, 0.15);
+}
+
+.main-trackList-trackListRow[aria-selected="true"] {
+  background-color: var(--nm-canvas) !important;
+  box-shadow: var(--nm-shadow-inset);
+  border-left-color: var(--nm-accent) !important;
+}
+
+.main-trackList-trackListRow[aria-selected="true"] .main-trackList-number {
+  color: var(--nm-accent) !important;
+  font-weight: 800;
+}
+
+.main-trackList-rowAddToPlaylistButton,
+.main-trackList-rowMoreButton,
+.main-trackList-trackListRow button {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* ---------- 6. Sag Panel (Neumorphic Yan Panel) ---------- */
+.Root__right-sidebar {
+  background-color: var(--nm-bar) !important;
+  border-left: 1px solid var(--nm-border-dark) !important;
+  border-radius: 0 !important;
+}
+
+.main-nowPlayingView-panel,
+.main-nowPlayingView-container,
+.main-nowPlayingView-mainContainer,
+.main-nowPlayingView-mainContainerV2 {
+  background: transparent !important;
+}
+
+.main-nowPlayingView-headerContainerV2,
+.main-nowPlayingView-headerWrapper {
+  height: 42px !important;
+  min-height: 42px !important;
+  padding: 0 14px !important;
+  background: linear-gradient(145deg, #e2ebe7 0%, #d4deda 100%) !important;
+  border: 1px solid var(--nm-border-light) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--nm-shadow-soft) !important;
+  color: var(--nm-ink) !important;
+}
+
+.main-nowPlayingView-headerContainerV2 {
+  inset-block-start: 10px !important;
+  inset-inline: 12px !important;
+}
+
+.main-nowPlayingView-headerWrapper {
+  margin: 10px 12px 6px 12px !important;
+}
+
+.main-nowPlayingView-headerContainerV2 .main-nowPlayingView-headerWrapper {
+  margin: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.main-nowPlayingView-coverArtContainer {
+  padding: 12px !important;
+  background: var(--nm-canvas) !important;
+  border: 1px solid var(--nm-border-light) !important;
+  border-radius: 50% !important;
+  box-shadow: var(--nm-shadow-inset) !important;
+  overflow: hidden !important;
+  max-width: 240px;
+  margin: 4px auto 0 auto !important;
+}
+
+.main-nowPlayingView-coverArtContainer img {
+  border-radius: 50% !important;
+  box-shadow: 0 8px 18px rgba(35, 48, 44, 0.22);
+}
+
+.main-nowPlayingView-contextItemInfo {
+  margin-top: 8px !important;
+  padding: 6px 8px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Sag panel kartlari: Acik adacayi yuzey (yalnizca fotograf iceren Sanatci hakkinda kartinda okunakli koyu cam) */
+.main-nowPlayingView-section {
+  background: linear-gradient(145deg, #e4ece9 0%, #d4dfda 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.65) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--nm-shadow-soft) !important;
+  --spice-text: #23302c;
+  --spice-subtext: #4c625b;
+  --text-base: #23302c;
+  --text-subdued: #4c625b;
+  --essential-base: #23302c;
+  --essential-subdued: #4c625b;
+  --lyrics-color-active: #23302c;
+  --lyrics-color-inactive: #4c625b;
+  color: #23302c !important;
+  overflow: hidden !important;
+}
+
+.main-nowPlayingView-section:has(img) {
+  background: linear-gradient(155deg, #263631 0%, #1d2925 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  --spice-text: #eaf3ef;
+  --spice-subtext: #b7cdc4;
+  --text-base: #eaf3ef;
+  --text-subdued: #b7cdc4;
+  --essential-base: #eaf3ef;
+  --essential-subdued: #b7cdc4;
+  color: #eaf3ef !important;
+}
+
+.main-nowPlayingView-sectionHeader {
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--nm-accent) !important;
+}
+
+.main-nowPlayingView-section:has(img) .main-nowPlayingView-sectionHeader {
+  color: #cfe0d9 !important;
+}
+
+.main-nowPlayingView-section button[data-encore-id="buttonSecondary"],
+.main-nowPlayingView-section button[data-encore-id="buttonPrimary"] {
+  background: linear-gradient(145deg, #e7f0ec 0%, #d4dfda 100%) !important;
+  color: #23302c !important;
+  border: 1px solid rgba(255, 255, 255, 0.62) !important;
+  border-radius: 999px !important;
+  box-shadow: var(--nm-shadow-soft) !important;
+  font-weight: 700 !important;
+}
+
+.main-nowPlayingView-section button[data-encore-id="buttonSecondary"] span,
+.main-nowPlayingView-section button[data-encore-id="buttonPrimary"] span {
+  background: transparent !important;
+  color: #23302c !important;
+}
+
+/* ---------- 6B. Tam Ekran & Sag Panel Sarki Sozleri (Yuksek Kontrastli Adacayi) ---------- */
+[style*="--lyrics-color-background"] {
+  --lyrics-color-background: #d6e0dc !important;
+  --lyrics-color-active: #18231f !important;
+  --lyrics-color-passed: #2d423b !important;
+  --lyrics-color-inactive: #4d665e !important;
+  --lyrics-color-messaging: #43665c !important;
+}
+
+.main-nowPlayingView-section [style*="--lyrics-color-background"] {
+  --lyrics-color-background: #dde7e3 !important;
+  --lyrics-color-active: #18231f !important;
+  --lyrics-color-passed: #2c4039 !important;
+  --lyrics-color-inactive: #4a635b !important;
+  background-color: transparent !important;
+}
+
+.main-nowPlayingView-section .lyrics-lyricsContent-text {
+  color: #1f2e29 !important;
+  opacity: 0.92 !important;
+}
+
+.Root__main-view:has(.lyrics-lyricsContent-text) {
+  background-color: #d6e0dc !important;
+}
+
+.Root__main-view:has(.lyrics-lyricsContent-text) [style*="--lyrics-color-background"] {
+  background-color: #d6e0dc !important;
+  background-image: radial-gradient(circle at 22% 18%, #e6efeb 0%, #d6e0dc 55%, #cad6d1 100%) !important;
+}
+
+.Root__main-view .lyrics-lyricsContent-text {
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+}
+
+/* ---------- 7. Yuzen Kapsul Alt Oynatici Dock (Vinyl/Cupid'den tamamen ayri siluet) ---------- */
+.Root__now-playing-bar {
+  background-color: var(--nm-canvas) !important;
+  --progress-bar-color: #6b817b;
+  --progress-bar-active-fg-color: #43665c;
+  --progress-bar-bg-color: #b8c6c0;
+  --fg-color: #6b817b;
+  --bg-color: #b8c6c0;
+  --volume-slider-background: #b8c6c0;
+  --toggle-button-active-color: #43665c;
+  border-top: none !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: 6px 14px 8px 14px !important;
+}
+
+.main-nowPlayingBar-nowPlayingBar {
+  background: linear-gradient(145deg, #e2ebe7 0%, #d3ded9 100%) !important;
+  height: 64px !important;
+  min-height: 64px !important;
+  padding: 0 18px 0 12px !important;
+  border-radius: 22px !important;
+  border: 1px solid rgba(255, 255, 255, 0.65) !important;
+  box-shadow: var(--nm-shadow-raised) !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.nm-player-note-square {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #e6efeb 0%, #d2ddd8 100%);
+  color: var(--nm-accent);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  box-shadow: var(--nm-shadow-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-right: 12px;
+  transition: transform 130ms ease, color 140ms ease;
+}
+
+.nm-player-note-square:hover {
+  transform: scale(1.06);
+  color: var(--nm-ink);
+}
+
+.main-nowPlayingBar-center .player-controls {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.main-nowPlayingBar-center .player-controls__buttons {
+  margin-bottom: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+}
+
+/* Belirgin dairesel Neumorphic Play/Pause butonu */
+.main-nowPlayingBar-center .player-controls__buttons [data-testid="control-button-playpause"] {
+  background: linear-gradient(145deg, #e6efeb 0%, #cfd9d5 100%) !important;
+  color: var(--nm-ink) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.72) !important;
+  border-radius: 50% !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  padding: 0 !important;
+  box-shadow: var(--nm-shadow-soft) !important;
+}
+
+.main-nowPlayingBar-center .player-controls__buttons [data-testid="control-button-playpause"] > span,
+.main-nowPlayingBar-center .player-controls__buttons [data-testid="control-button-playpause"] span {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+.main-nowPlayingBar-center .player-controls__buttons [data-testid="control-button-playpause"] svg {
+  fill: var(--nm-ink) !important;
+  color: var(--nm-ink) !important;
+}
+
+.main-nowPlayingBar-right button,
+.main-nowPlayingBar-right button svg {
+  color: #364943 !important;
+  opacity: 1 !important;
+}
+
+.main-nowPlayingBar-right button:hover,
+.main-nowPlayingBar-right button:hover svg {
+  color: var(--nm-ink) !important;
+}
+
+.main-nowPlayingBar-right button[aria-pressed="true"],
+.main-nowPlayingBar-right button[aria-pressed="true"] svg,
+.main-nowPlayingBar-right button[data-active="true"],
+.main-nowPlayingBar-right button[data-active="true"] svg {
+  color: var(--nm-accent) !important;
+}
+
+/* Gomulu Neumorphic alt ilerleme cubugu */
+.nm-live-bar-host {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 460px;
+}
+
+.nm-live-time {
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--nm-muted) !important;
+  min-width: 34px;
+}
+
+.nm-live-track {
+  position: relative;
+  flex: 1;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--nm-canvas);
+  box-shadow: var(--nm-shadow-inset);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.nm-live-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5c756e 0%, #768f88 100%);
+}
+
+body.nm-has-live-bar .playback-bar {
+  display: none !important;
+}
+
+/* ---------- 8. Ayarlar & Tema Secici Modal (Neumorphic Tarzi) ---------- */
+.x-settings-row {
+  background-color: var(--nm-surface);
+  border: 1px solid var(--nm-border-light);
+  border-radius: 14px;
+  box-shadow: var(--nm-shadow-soft);
+  padding: 12px 16px;
+}
+
+/* Spicetify Marketplace kart etiketlerinde koyu adacayi ustune acik metin */
+.marketplace-card__tag,
+.marketplace-tag,
+.marketplace-card .main-tag-container,
+.marketplace-card [class*="tag"] {
+  color: #f3f8f6 !important;
+}
+
+.smt-switcher-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--nm-border-light);
+  background: var(--nm-surface);
+  color: var(--nm-ink);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--nm-shadow-soft);
+  transition: box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.smt-switcher-trigger:hover {
+  background: var(--nm-elevated);
+}
+
+.smt-quick-toggle {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--nm-border-light) !important;
+  background: var(--nm-surface) !important;
+  color: var(--nm-ink) !important;
+  box-shadow: var(--nm-shadow-soft) !important;
+  font-size: 12px !important;
+}
+
+.smt-switcher-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--nm-accent);
+}
+
+.smt-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(25, 36, 33, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.smt-modal-panel {
+  width: 100%;
+  max-width: 540px;
+  background: var(--nm-canvas);
+  color: var(--nm-ink);
+  border: 1.5px solid var(--nm-border-light);
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(24, 36, 32, 0.35);
+  overflow: hidden;
+}
+
+.smt-modal-head {
+  background: var(--nm-bar);
+  color: var(--nm-ink);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--nm-border-dark);
+}
+
+.smt-modal-body {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.smt-theme-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 15px;
+  border-radius: 16px;
+  border: 1px solid var(--nm-border-light);
+  background: var(--nm-surface);
+  color: var(--nm-ink);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--nm-shadow-soft);
+}
+
+.smt-theme-option.smt-is-selected {
+  background: var(--nm-canvas);
+  box-shadow: var(--nm-shadow-inset);
+  border-color: var(--nm-accent);
+}
+
+.smt-theme-option.smt-is-disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+.smt-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--nm-bar);
+  color: var(--nm-ink);
+}
+
+.smt-badge.smt-badge-crimson {
+  background: var(--nm-accent);
+  color: #f3f8f6;
+}
+
+.smt-cmd-box {
+  background: var(--nm-pine);
+  color: var(--nm-pine-ink);
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-family: Consolas, monospace;
+  font-size: 11.5px;
+}

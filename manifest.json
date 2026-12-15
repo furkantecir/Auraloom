@@ -1,0 +1,56 @@
+[
+  {
+    "name": "Auraloom — Vinyl",
+    "description": "High-contrast Obsidian & Warm Cream vinyl theme with editorial album pages, slim 48px navigation bar, live crimson audio wave, and custom lyrics view.",
+    "preview": "assets/previews/vinyl-live.png",
+    "readme": "README.md",
+    "usercss": "desktop/themes/Vinyl/user.css",
+    "schemes": "desktop/themes/Vinyl/color.ini",
+    "include": [
+      "https://raw.githubusercontent.com/furkantecir/Auraloom/main/desktop/themes/Vinyl/theme.js"
+    ],
+    "authors": [
+      {
+        "name": "furkantecir",
+        "url": "https://github.com/furkantecir"
+      }
+    ],
+    "tags": ["dark", "cream", "vinyl", "minimal", "turkish", "latest"]
+  },
+  {
+    "name": "Auraloom — Cupid",
+    "description": "Cozy 16-bit retro pixel aesthetic in midnight plum, blush pink, and burgundy with framed pixel windows, golden star progress bar, and starry lyrics.",
+    "preview": "assets/previews/cupid-live.png",
+    "readme": "README.md",
+    "usercss": "desktop/themes/Cupid/user.css",
+    "schemes": "desktop/themes/Cupid/color.ini",
+    "include": [
+      "https://raw.githubusercontent.com/furkantecir/Auraloom/main/desktop/themes/Cupid/theme.js"
+    ],
+    "authors": [
+      {
+        "name": "furkantecir",
+        "url": "https://github.com/furkantecir"
+      }
+    ],
+    "tags": ["pink", "pixel", "retro", "cute", "turkish", "latest"]
+  },
+  {
+    "name": "Auraloom — Neumorphic",
+    "description": "Sunlit mint & sage soft-UI theme with balanced dual shadows, floating capsule player dock, circular recessed artwork, and crisp juniper typography.",
+    "preview": "assets/previews/neumorphic-live.png",
+    "readme": "README.md",
+    "usercss": "desktop/themes/Neumorphic/user.css",
+    "schemes": "desktop/themes/Neumorphic/color.ini",
+    "include": [
+      "https://raw.githubusercontent.com/furkantecir/Auraloom/main/desktop/themes/Neumorphic/theme.js"
+    ],
+    "authors": [
+      {
+        "name": "furkantecir",
+        "url": "https://github.com/furkantecir"
+      }
+    ],
+    "tags": ["light", "mint", "neumorphic", "minimal", "turkish", "latest"]
+  }
+]

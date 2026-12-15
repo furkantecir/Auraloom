@@ -1,0 +1,11 @@
+# Local backups, state, and generated transfer archives
+.backups/
+.state/
+dist/
+Screenshot_*.png
+
+# OS & Node
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

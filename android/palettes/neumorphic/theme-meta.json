@@ -1,0 +1,29 @@
+{
+  "id": "neumorphic",
+  "name": "Neumorphic",
+  "stage": 3,
+  "priorityPlatform": "android",
+  "reference": "Neumorphic Player",
+  "targetSpotifyAndroid": "9.2.4.2644",
+  "morphePatchesVersion": "v1.4.0",
+  "defaultScheme": "neumorphic-sage-light",
+  "schemes": [
+    {
+      "id": "neumorphic-sage-light",
+      "labelTr": "Adaçayı Yumuşak (Açık)",
+      "labelEn": "Sage Soft (Light)",
+      "mode": "light",
+      "recommendedWithBackground": false
+    },
+    {
+      "id": "neumorphic-pine-night",
+      "labelTr": "Çam Gecesi (Koyu + Arka Plan Uyumlu)",
+      "labelEn": "Pine Night (Dark + Wallpaper Safe)",
+      "mode": "dark",
+      "recommendedWithBackground": true
+    }
+  ],
+  "backgroundAsset": "../../assets/neumorphic-bg.png",
+  "persistence": "SharedPreferences (spicetify_theme)",
+  "limitationsRef": "../../../ANDROID-LIMITATIONS.md"
+}
