@@ -32,27 +32,6 @@ Three custom themes for Spotify Desktop (Spicetify): **Vinyl**, **Cupid**, and *
   </tr>
 </table>
 
-<details>
-<summary>Album Views / Albüm Görünümleri</summary>
-<br />
-<table>
-  <tr>
-    <td align="center" width="33%">
-      <img src="./screenshots/vinyl-rev1-album-1440x900.png" alt="Vinyl Album" width="100%" />
-      <br />Vinyl
-    </td>
-    <td align="center" width="33%">
-      <img src="./screenshots/cupid-desktop-album-1440x900.png" alt="Cupid Album" width="100%" />
-      <br />Cupid
-    </td>
-    <td align="center" width="33%">
-      <img src="./screenshots/neumorphic-desktop-album-1440x900.png" alt="Neumorphic Album" width="100%" />
-      <br />Neumorphic
-    </td>
-  </tr>
-</table>
-</details>
-
 ---
 
 <a id="english"></a>

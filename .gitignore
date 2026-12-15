@@ -4,6 +4,14 @@
 dist/
 Screenshot_*.png
 
+# Internal docs, tests, draft screenshots, and Phase-2 Android files (kept locally only)
+screenshots/
+tests/
+android/
+MEMORY.md
+ARCHITECTURE.md
+ANDROID-LIMITATIONS.md
+
 # OS & Node
 node_modules/
 .DS_Store
