@@ -360,9 +360,38 @@ body {
 .main-card-imageContainer {
   position: relative;
   margin-bottom: 12px;
+  isolation: isolate;
+}
+
+/* Kare album/playlist kartlarinda hover olunca kapak arkasindan kayan plak kenari */
+.main-card-imageContainer:not(:has(.main-cardImage-circular))::after {
+  content: "";
+  position: absolute;
+  top: 6%;
+  right: 4%;
+  width: 88%;
+  height: 88%;
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(circle at center, #c82b2b 0 13%, #0e1014 13.5% 18%, transparent 18.5%),
+    repeating-radial-gradient(circle at center, #0c0d10 0 2px, #1c2028 2px 3.6px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+  transform: translateX(0) rotate(0deg);
+  transition: transform 280ms var(--v-ease-out), opacity 220ms ease;
+}
+
+.main-card-card:hover .main-card-imageContainer:not(:has(.main-cardImage-circular))::after,
+.main-card-cardContainer:hover .main-card-imageContainer:not(:has(.main-cardImage-circular))::after {
+  opacity: 1;
+  transform: translateX(16%) rotate(32deg);
 }
 
 .main-cardImage-imageWrapper {
+  position: relative;
+  z-index: 2;
   background-color: transparent !important;
   box-shadow: 0 10px 22px rgba(19, 21, 24, 0.16) !important;
   overflow: hidden;
@@ -614,12 +643,25 @@ body {
   background-color: var(--v-charcoal) !important;
 }
 
+.main-nowPlayingView-coverArtContainer {
+  position: relative;
+  padding: 6px !important;
+  background: linear-gradient(145deg, #21252d 0%, #15181d 100%) !important;
+  border: 1px solid rgba(230, 223, 209, 0.2) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.48) !important;
+}
+
+.main-nowPlayingView-coverArtContainer img {
+  border-radius: 6px !important;
+}
+
 .main-nowPlayingView-section {
   background-color: var(--v-charcoal-elevated) !important;
-  border: 1px solid var(--v-charcoal-border) !important;
-  border-top: 2px solid rgba(200, 43, 43, 0.65) !important;
-  border-radius: 8px !important;
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.32);
+  border: 1px solid rgba(230, 223, 209, 0.14) !important;
+  border-top: 2.5px solid var(--v-crimson) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.34);
 }
 
 .main-nowPlayingView-sectionHeader {
