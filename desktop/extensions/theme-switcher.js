@@ -560,9 +560,6 @@
 
     window.setTimeout(function () {
       commitTheme();
-      if (window.Spicetify && typeof Spicetify.showNotification === "function") {
-        Spicetify.showNotification(bundle.name + " — " + loc.persistenceNotice);
-      }
     }, 280);
 
     window.setTimeout(function () {

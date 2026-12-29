@@ -632,9 +632,9 @@ body {
   line-height: 1.38;
 }
 
-/* ---------- 7. HI-FI MATTE OBSIDIAN ALT OYNATICI BAR (.Root__now-playing-bar) ---------- */
+/* ---------- 7. HI-FI ANALOG VINYL ALT OYNATICI KONSOLU (.Root__now-playing-bar) ---------- */
 .Root__now-playing-bar {
-  background-color: #101215 !important;
+  background-color: #0d0f13 !important;
   --npb-shared-background: transparent;
   --progress-bar-bg-color: #2c313a;
   --progress-bar-color: #c82b2b;
@@ -642,12 +642,12 @@ body {
   --fg-color: #c82b2b;
   --bg-color: #2c313a;
   --volume-slider-background: #2c313a;
-  --play-button-icon-color: #131518;
+  --play-button-icon-color: #faf8f4;
   --toggle-button-active-color: #c82b2b;
   --toggle-button-indicator-color: #c82b2b;
   border-top: 1px solid rgba(230, 223, 209, 0.14) !important;
   margin: 0 !important;
-  padding: 0 !important;
+  padding: 6px 12px 8px 12px !important;
 }
 
 .main-nowPlayingBar-container {
@@ -655,14 +655,17 @@ body {
 }
 
 .main-nowPlayingBar-nowPlayingBar {
-  background: linear-gradient(180deg, #16191e 0%, #101215 100%) !important;
-  min-height: 74px !important;
-  height: 74px !important;
-  padding: 0 16px 0 12px !important;
+  background: linear-gradient(180deg, #171a20 0%, #101216 100%) !important;
+  min-height: 76px !important;
+  height: 76px !important;
+  padding: 6px 16px 6px 8px !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(230, 223, 209, 0.15) !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  gap: 12px !important;
+  gap: 14px !important;
 }
 
 .main-nowPlayingBar-left,
@@ -673,12 +676,38 @@ body {
   align-items: center;
 }
 
+/* Sol parca alani: Sicak Krem plak zarfi karti (Vinyl imzasi) */
 .main-nowPlayingBar-left {
-  flex: 0 0 26% !important;
-  width: 26% !important;
-  min-width: 195px !important;
-  max-width: 310px !important;
-  padding: 0 !important;
+  flex: 0 0 27% !important;
+  width: 27% !important;
+  min-width: 210px !important;
+  max-width: 320px !important;
+  background: linear-gradient(135deg, #ece5d8 0%, #dfd7c7 100%) !important;
+  border-radius: 10px !important;
+  padding: 6px 12px 6px 8px !important;
+  border: 1px solid rgba(20, 22, 25, 0.16) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+  --spice-text: #141619;
+  --spice-subtext: #595349;
+  --text-base: #141619;
+  --text-subdued: #595349;
+  --essential-base: #141619;
+}
+
+.main-nowPlayingBar-left a,
+.main-nowPlayingBar-left span,
+.main-nowPlayingBar-left div {
+  color: #141619 !important;
+}
+
+.main-nowPlayingBar-left .main-trackInfo-artists a {
+  color: #595349 !important;
+}
+
+.main-nowPlayingBar-left img {
+  border-radius: 5px !important;
+  border: 1.5px solid #141619 !important;
+  box-shadow: 3px 3px 0 rgba(19, 21, 24, 0.25);
 }
 
 .main-nowPlayingBar-center {
@@ -687,18 +716,21 @@ body {
   max-width: 540px !important;
   flex-direction: column;
   justify-content: center;
-  padding: 0 12px !important;
+  padding: 0 10px !important;
 }
 
 .main-nowPlayingBar-right {
-  flex: 0 0 26% !important;
-  width: 26% !important;
-  min-width: 210px !important;
+  flex: 0 0 24% !important;
+  width: 24% !important;
+  min-width: 200px !important;
   justify-content: flex-end !important;
-  padding: 0 !important;
+  padding: 6px 10px !important;
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(230, 223, 209, 0.08) !important;
 }
 
-/* Zarif koyu obsidian Plak donus dugmesi (sert beyaz kare yok) */
+/* Zarif koyu obsidian Plak donus dugmesi */
 .v-player-back-square {
   width: 38px;
   height: 38px;
@@ -713,7 +745,7 @@ body {
   font-weight: 700;
   cursor: pointer;
   flex-shrink: 0;
-  margin-right: 4px;
+  margin-right: 2px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42);
   transition: border-color 160ms ease, color 160ms ease, transform 150ms ease;
 }
@@ -737,8 +769,8 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 2px 0 4px 0;
+  gap: 5px;
+  padding: 0;
 }
 
 .main-nowPlayingBar-center .player-controls__buttons {
@@ -760,39 +792,60 @@ body {
 .main-nowPlayingBar-center .player-controls__buttons button {
   color: var(--v-charcoal-ink) !important;
   flex-shrink: 0 !important;
-  transition: transform 150ms var(--v-ease-out), color 150ms ease;
+  transition: transform 160ms var(--v-ease-out), color 150ms ease;
 }
 
 .main-nowPlayingBar-center .player-controls__buttons button:hover {
   transform: scale(1.08);
 }
 
+/* MINI PLAK PLAY / PAUSE BUTONU (Oluklu siyah plak + kirmizi gobek etiketi) */
 .main-nowPlayingBar-center .player-controls__buttons [data-testid="control-button-playpause"] {
-  background-color: #f2ede4 !important;
-  color: #131518 !important;
+  background: repeating-radial-gradient(
+    circle at center,
+    #0e1014 0 2px,
+    #1e222b 2px 3.5px
+  ) !important;
+  color: #faf8f4 !important;
+  border: 1.5px solid rgba(230, 223, 209, 0.42) !important;
   border-radius: 50% !important;
-  width: 34px !important;
-  height: 34px !important;
-  min-width: 34px !important;
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
   padding: 0 !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  box-shadow:
+    0 5px 14px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.06) !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
 }
 
+.main-nowPlayingBar-center .player-controls__buttons [data-testid="control-button-playpause"]:hover {
+  border-color: #e6dfd1 !important;
+  transform: scale(1.08) rotate(24deg);
+}
+
 .main-nowPlayingBar-center .player-controls__buttons [data-testid="control-button-playpause"] > span,
 .main-nowPlayingBar-center .player-controls__buttons [data-testid="control-button-playpause"] span {
-  background: transparent !important;
-  border: none !important;
+  background: #c82b2b !important;
+  border: 1.5px solid #101216 !important;
+  border-radius: 50% !important;
   box-shadow: none !important;
-  width: auto !important;
-  height: auto !important;
+  width: 22px !important;
+  height: 22px !important;
+  min-width: 22px !important;
+  min-height: 22px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
 }
 
 .main-nowPlayingBar-center .player-controls__buttons [data-testid="control-button-playpause"] svg {
-  fill: #131518 !important;
-  color: #131518 !important;
+  fill: #faf8f4 !important;
+  color: #faf8f4 !important;
+  width: 12px !important;
+  height: 12px !important;
 }
 
 .main-nowPlayingBar-right button,
