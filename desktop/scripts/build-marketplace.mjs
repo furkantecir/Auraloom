@@ -113,6 +113,61 @@ ${appJs}
     setStageOpen(!stageOpen);
   }
 
+  function getActiveLocale() {
+    try {
+      var saved = window.localStorage.getItem("smt:locale");
+      if (saved === "tr-TR" || saved === "en-US") return saved;
+      var spLoc = (window.Spicetify && Spicetify.Locale && typeof Spicetify.Locale.getLocale === "function" && Spicetify.Locale.getLocale()) || document.documentElement.lang || navigator.language || "";
+      if (String(spLoc).toLowerCase().indexOf("tr") === 0) return "tr-TR";
+    } catch (_err) {}
+    return "en-US";
+  }
+
+  function setActiveLocale(next) {
+    if (next !== "tr-TR" && next !== "en-US") return;
+    try { window.localStorage.setItem("smt:locale", next); } catch (_err) {}
+    window.dispatchEvent(new CustomEvent("smt:locale-changed", { detail: { locale: next } }));
+    var lBtn = document.getElementById("auraloom-mp-lang-btn");
+    if (lBtn) lBtn.textContent = next === "tr-TR" ? "TR" : "EN";
+  }
+
+  function toggleLocale() {
+    setActiveLocale(getActiveLocale() === "tr-TR" ? "en-US" : "tr-TR");
+  }
+
+  function openLanguageModal() {
+    var existing = document.getElementById("auraloom-lang-modal");
+    if (existing) existing.remove();
+    var cur = getActiveLocale();
+    var modal = document.createElement("div");
+    modal.id = "auraloom-lang-modal";
+    modal.className = "smt-modal-backdrop";
+    modal.innerHTML =
+      '<div class="smt-modal-panel" style="max-width:340px;">' +
+      '  <div class="smt-modal-head">' +
+      '    <strong>' + (cur === "tr-TR" ? "Dil / Language" : "Language / Dil") + '</strong>' +
+      '    <button type="button" id="auraloom-lang-close" style="background:transparent;border:1px solid currentColor;color:inherit;border-radius:6px;padding:3px 9px;cursor:pointer;">✕</button>' +
+      '  </div>' +
+      '  <div class="smt-modal-body">' +
+      '    <button type="button" class="smt-theme-option' + (cur === "en-US" ? " smt-is-selected" : "") + '" data-lang="en-US"><span><strong>English</strong></span><span class="smt-badge">' + (cur === "en-US" ? "Active" : "Select") + '</span></button>' +
+      '    <button type="button" class="smt-theme-option' + (cur === "tr-TR" ? " smt-is-selected" : "") + '" data-lang="tr-TR"><span><strong>Türkçe</strong></span><span class="smt-badge">' + (cur === "tr-TR" ? "Aktif" : "Seç") + '</span></button>' +
+      '  </div>' +
+      '</div>';
+    document.body.appendChild(modal);
+    modal.addEventListener("click", function (ev) { if (ev.target === modal) modal.remove(); });
+    var closeBtn = document.getElementById("auraloom-lang-close");
+    if (closeBtn) closeBtn.addEventListener("click", function () { modal.remove(); });
+    var btns = modal.querySelectorAll("[data-lang]");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener("click", function () {
+        setActiveLocale(this.getAttribute("data-lang"));
+        modal.remove();
+      });
+    }
+  }
+
+  window.__smtOpenSwitcher = openLanguageModal;
+
   function ensureTopToggleButton() {
     var topRight =
       document.querySelector(".main-globalNav-contentRight") ||
@@ -120,12 +175,29 @@ ${appJs}
       document.querySelector(".Root__globalNav");
     if (!topRight || document.getElementById(BTN_ID)) return;
 
+    var langBtn = document.createElement("button");
+    langBtn.id = "auraloom-mp-lang-btn";
+    langBtn.type = "button";
+    langBtn.title = "Switch Language (EN / TR)";
+    langBtn.textContent = getActiveLocale() === "tr-TR" ? "TR" : "EN";
+    langBtn.style.cssText =
+      "display:inline-flex;align-items:center;justify-content:center;height:28px;min-width:34px;padding:0 8px;border-radius:999px;" +
+      "border:1.5px solid " + ${JSON.stringify(cfg.btnBorder)} + ";background:" + ${JSON.stringify(cfg.btnBg)} + ";" +
+      "color:" + ${JSON.stringify(cfg.btnInk)} + ";font-size:10.5px;font-weight:800;cursor:pointer;margin-right:6px;";
+    langBtn.addEventListener("click", toggleLocale);
+
     var btn = document.createElement("button");
     btn.id = BTN_ID;
     btn.type = "button";
     btn.title = ${JSON.stringify(cfg.btnTitle)};
     btn.innerHTML = '<span>' + ${JSON.stringify(cfg.btnIcon)} + '</span><span>' + ${JSON.stringify(cfg.btnLabel)} + '</span>';
     btn.addEventListener("click", toggleStage);
+    btn.addEventListener("contextmenu", function (ev) {
+      ev.preventDefault();
+      openLanguageModal();
+    });
+
+    topRight.insertBefore(langBtn, topRight.firstChild);
     topRight.insertBefore(btn, topRight.firstChild);
     btn.classList.toggle("auraloom-btn-active", stageOpen);
   }

@@ -60,10 +60,12 @@ function CupidPlayerApp() {
   };
 
   function getLoc() {
-    var key = "tr-TR";
+    var key = "en-US";
     try {
       var saved = window.localStorage.getItem("smt:locale");
-      if (saved && LOCALES[saved]) key = saved;
+      if (saved && LOCALES[saved]) return LOCALES[saved];
+      var spLoc = (window.Spicetify && Spicetify.Locale && typeof Spicetify.Locale.getLocale === "function" && Spicetify.Locale.getLocale()) || document.documentElement.lang || navigator.language || "";
+      if (String(spLoc).toLowerCase().indexOf("tr") === 0) key = "tr-TR";
     } catch (_err) {}
     return LOCALES[key];
   }
