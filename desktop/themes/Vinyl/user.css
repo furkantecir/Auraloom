@@ -532,12 +532,15 @@ body {
   content: none !important;
 }
 
-/* Aksiyon bari & butonlar (+ Ekle, Ad ve ayrintilar vb.) */
+/* Aksiyon bari: Editorial sicak krem + kirmizi seritli arac cubugu */
 .Root__main-view .main-actionBar-ActionBarRow {
-  padding-top: 18px !important;
-  padding-bottom: 14px !important;
-  border-bottom: 1px solid var(--v-cream-border);
-  margin-bottom: 10px !important;
+  margin: 16px 24px 14px 24px !important;
+  padding: 12px 20px !important;
+  background: #eee8db !important;
+  border: 1px solid rgba(20, 22, 25, 0.15) !important;
+  border-left: 4px solid var(--v-crimson) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 6px 18px rgba(19, 21, 24, 0.07) !important;
 }
 
 .Root__main-view .main-actionBar-ActionBarRow button:not(.main-playButton-PlayButton) {
@@ -585,14 +588,41 @@ body {
   opacity: 0 !important;
 }
 
-/* Parca listesi: net ritim, hover derinligi ve koyu aktif satir */
-.main-trackList-trackListHeader,
+/* Parca listesi: Cerceveli editoryal plak zarfi karti + koyu obsidian baslik seridi */
+.Root__main-view .main-trackList-trackList {
+  margin: 0 24px 28px 24px !important;
+  background: #f0eadc !important;
+  border: 1px solid rgba(20, 22, 25, 0.16) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 26px rgba(19, 21, 24, 0.08) !important;
+  padding: 0 14px 16px 14px !important;
+}
+
+.Root__main-view .main-trackList-trackListHeader {
+  margin: 0 -14px 8px -14px !important;
+  padding: 0 14px !important;
+  background: #16191e !important;
+  border-bottom: 2px solid var(--v-crimson) !important;
+  border-radius: 11px 11px 0 0 !important;
+}
+
 .main-trackList-trackListHeaderRow {
-  border-bottom: 1px solid var(--v-cream-border) !important;
+  border-bottom: none !important;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: 11px !important;
-  color: var(--v-cream-muted) !important;
+  color: #e6dfd1 !important;
+}
+
+.main-trackList-trackListHeaderRow span,
+.main-trackList-trackListHeaderRow svg {
+  color: #e6dfd1 !important;
+}
+
+.main-trackList-rowImage {
+  border: 1px solid rgba(20, 22, 25, 0.22) !important;
+  border-radius: 4px !important;
+  box-shadow: 2px 2px 0 rgba(19, 21, 24, 0.14);
 }
 
 .main-trackList-trackListRow {
@@ -671,27 +701,30 @@ body {
   color: var(--v-charcoal-muted) !important;
 }
 
-/* ---------- 6B. Tam Ekran & Onizleme Sarki Sozleri (Vinyl Editoryal Gece) ---------- */
+/* ---------- 6B. Tam Ekran & Onizleme Sarki Sozleri (Vinyl Capraz Editoryal Sahne) ---------- */
 [style*="--lyrics-color-background"] {
-  --lyrics-color-background: #131518 !important;
+  --lyrics-color-background: #121418 !important;
   --lyrics-color-active: #f4efe6 !important;
-  --lyrics-color-passed: #a8a296 !important;
-  --lyrics-color-inactive: #676c76 !important;
+  --lyrics-color-passed: #b5aea0 !important;
+  --lyrics-color-inactive: #5e636e !important;
   --lyrics-color-messaging: #c82b2b !important;
 }
 
 .Root__main-view:has(.lyrics-lyricsContent-text) {
-  background-color: #131518 !important;
+  background-color: #121418 !important;
 }
 
 .Root__main-view:has(.lyrics-lyricsContent-text) [style*="--lyrics-color-background"] {
-  background-color: #131518 !important;
-  background-image: linear-gradient(106deg, #131518 0%, #131518 74%, #1a1d23 74.15%, #16191f 100%) !important;
+  background-color: #121418 !important;
+  background-image:
+    radial-gradient(circle at -8% 52%, transparent 0 210px, rgba(230, 223, 209, 0.03) 211px 212px, transparent 213px 260px, rgba(230, 223, 209, 0.025) 261px 262px, transparent 263px),
+    linear-gradient(106deg, #121418 0%, #121418 82%, #c82b2b 82.12%, #c82b2b 82.55%, #e6dfd1 82.65%, #e6dfd1 100%) !important;
 }
 
 .Root__main-view .lyrics-lyricsContent-text {
   letter-spacing: -0.02em;
-  line-height: 1.38;
+  line-height: 1.4;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
 }
 
 /* ---------- 7. HI-FI ANALOG VINYL ALT OYNATICI KONSOLU (.Root__now-playing-bar) ---------- */
