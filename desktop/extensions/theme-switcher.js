@@ -192,7 +192,11 @@
       "#smt-theme-transition.smt-tr-out .smt-n-ring{opacity:0;transform:scale(1.16);}" +
       /* Cupid Arka Plan Fare Piksel Izi (Yildiz & Kalp) */
       ".cp-cursor-spark{position:fixed;pointer-events:none;z-index:9998;will-change:transform,opacity;" +
-      "transition:transform 640ms cubic-bezier(0.18,0.82,0.32,1),opacity 640ms ease-out;}";
+      "transition:transform 640ms cubic-bezier(0.18,0.82,0.32,1),opacity 640ms ease-out;}" +
+      /* Vinyl Calarken Kapak Yanindaki Plak & Alt Mini Plak Donusu */
+      "@keyframes smt-vinyl-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}" +
+      "html[data-smt-theme='vinyl'] .main-entityHeader-imageContainer:not(:has(.main-entityHeader-circle))::after{animation:smt-vinyl-spin 8.5s linear infinite;animation-play-state:paused;}" +
+      "html[data-smt-theme='vinyl'] body.v-is-playing .main-entityHeader-imageContainer:not(:has(.main-entityHeader-circle))::after{animation-play-state:running;}";
     document.head.appendChild(st);
   }
 

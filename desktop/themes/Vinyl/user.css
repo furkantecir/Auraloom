@@ -536,6 +536,26 @@ body {
   box-shadow: none !important;
 }
 
+/* Parca satirinda hover olunca duz siyah play ucgeni yerine zarif mini plak ikonu */
+.main-trackList-trackListRow:hover .main-trackList-rowMarker button,
+.main-trackList-trackListRow:hover .main-trackList-rowImagePlayButton {
+  width: 22px !important;
+  height: 22px !important;
+  min-width: 22px !important;
+  min-height: 22px !important;
+  border-radius: 50% !important;
+  background:
+    radial-gradient(circle at center, #faf8f4 0 1.4px, #c82b2b 1.6px 4.5px, #0d0e12 4.8px 5.8px, transparent 6px),
+    conic-gradient(from 35deg, transparent 0 40deg, rgba(255, 255, 255, 0.22) 68deg, transparent 98deg 220deg, rgba(255, 255, 255, 0.16) 248deg, transparent 280deg 360deg),
+    repeating-radial-gradient(circle at center, #0c0d11 0 1.5px, #1e222b 1.5px 2.6px) !important;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45) !important;
+}
+
+.main-trackList-trackListRow:hover .main-trackList-rowMarker button svg,
+.main-trackList-trackListRow:hover .main-trackList-rowImagePlayButton svg {
+  opacity: 0 !important;
+}
+
 /* Parca listesi: net ritim, hover derinligi ve koyu aktif satir */
 .main-trackList-trackListHeader,
 .main-trackList-trackListHeaderRow {
@@ -799,43 +819,53 @@ body {
   transform: scale(1.08);
 }
 
-/* MINI PLAK PLAY / PAUSE BUTONU (Oluklu siyah plak + kirmizi gobek etiketi) */
+/* PARLAK HI-FI MINI PLAK PLAY / PAUSE BUTONU (Isik yansimali siyah plak + altin halka + kirmizi gobek) */
 .main-nowPlayingBar-center .player-controls__buttons [data-testid="control-button-playpause"] {
-  background: repeating-radial-gradient(
-    circle at center,
-    #0e1014 0 2px,
-    #1e222b 2px 3.5px
-  ) !important;
+  background:
+    conic-gradient(
+      from 28deg,
+      transparent 0deg 36deg,
+      rgba(255, 255, 255, 0.24) 64deg,
+      rgba(255, 255, 255, 0.04) 94deg,
+      transparent 122deg 214deg,
+      rgba(255, 255, 255, 0.18) 246deg,
+      transparent 282deg 360deg
+    ),
+    repeating-radial-gradient(
+      circle at center,
+      #090a0d 0 1.4px,
+      #1a1e26 1.4px 2.4px
+    ) !important;
   color: #faf8f4 !important;
-  border: 1.5px solid rgba(230, 223, 209, 0.42) !important;
+  border: 1px solid rgba(230, 223, 209, 0.22) !important;
   border-radius: 50% !important;
-  width: 42px !important;
-  height: 42px !important;
-  min-width: 42px !important;
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
   padding: 0 !important;
   box-shadow:
-    0 5px 14px rgba(0, 0, 0, 0.65),
-    inset 0 0 0 2px rgba(255, 255, 255, 0.06) !important;
+    0 6px 16px rgba(0, 0, 0, 0.72),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.05) !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
 }
 
 .main-nowPlayingBar-center .player-controls__buttons [data-testid="control-button-playpause"]:hover {
-  border-color: #e6dfd1 !important;
-  transform: scale(1.08) rotate(24deg);
+  border-color: rgba(230, 223, 209, 0.55) !important;
+  transform: scale(1.07);
 }
 
 .main-nowPlayingBar-center .player-controls__buttons [data-testid="control-button-playpause"] > span,
 .main-nowPlayingBar-center .player-controls__buttons [data-testid="control-button-playpause"] span {
-  background: #c82b2b !important;
-  border: 1.5px solid #101216 !important;
+  background: radial-gradient(circle at 35% 30%, #dc3535 0%, #b52020 100%) !important;
+  border: 1.5px solid rgba(230, 223, 209, 0.55) !important;
   border-radius: 50% !important;
-  box-shadow: none !important;
-  width: 22px !important;
-  height: 22px !important;
-  min-width: 22px !important;
-  min-height: 22px !important;
+  box-shadow: 0 0 0 2px #090a0d !important;
+  width: 21px !important;
+  height: 21px !important;
+  min-width: 21px !important;
+  min-height: 21px !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -844,8 +874,8 @@ body {
 .main-nowPlayingBar-center .player-controls__buttons [data-testid="control-button-playpause"] svg {
   fill: #faf8f4 !important;
   color: #faf8f4 !important;
-  width: 12px !important;
-  height: 12px !important;
+  width: 11px !important;
+  height: 11px !important;
 }
 
 .main-nowPlayingBar-right button,

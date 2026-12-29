@@ -209,6 +209,22 @@ function VinylHomeApp() {
   var activeTab = tabPair[0];
   var setActiveTab = tabPair[1];
 
+  var swapPair = useState(false);
+  var isSwapping = swapPair[0];
+  var setIsSwapping = swapPair[1];
+  var lastUriRef = React.useRef("");
+
+  useEffect(function () {
+    var curUri = (pState.current && pState.current.uri) || "";
+    if (curUri && lastUriRef.current && curUri !== lastUriRef.current) {
+      setIsSwapping(true);
+      var t = window.setTimeout(function () { setIsSwapping(false); }, 680);
+      lastUriRef.current = curUri;
+      return function () { window.clearTimeout(t); };
+    }
+    if (curUri) lastUriRef.current = curUri;
+  }, [pState.current && pState.current.uri]);
+
   useEffect(function () {
     function sync() {
       setPState(readPlayerState());
@@ -267,21 +283,21 @@ function VinylHomeApp() {
   var artistName = meta.artist_name || loc.noArtist;
   var trackDur = formatDuration(getItemDurationMs(pState.current));
 
-  // Sag kapak seridi icin tekrarsiz 3 farkli kapak topla
+  // Sag kapak seridi icin tekrarsiz 3 farkli kapak topla (tiklayinca sayfadan cikmadan direkt calar)
   var coverTiles = [];
   var seenImgs = {};
-  function pushCover(art, uri, title) {
+  function pushCover(art, uri, title, trackObj, isPlaylist) {
     if (!art || seenImgs[art] || coverTiles.length >= 3) return;
     seenImgs[art] = true;
-    coverTiles.push({ art: art, uri: uri || "", title: title || "" });
+    coverTiles.push({ art: art, uri: uri || "", title: title || "", trackObj: trackObj || null, isPlaylist: !!isPlaylist });
   }
-  pushCover(primaryArt, albumUri, albumTitle);
+  pushCover(primaryArt, albumUri, albumTitle, pState.current, false);
   for (var qi = 1; qi < pState.queueTracks.length; qi++) {
     var qm = pState.queueTracks[qi].metadata || {};
-    pushCover(getItemArt(pState.queueTracks[qi]), qm.album_uri || pState.queueTracks[qi].uri, qm.album_title || qm.title);
+    pushCover(getItemArt(pState.queueTracks[qi]), qm.album_uri || pState.queueTracks[qi].uri, qm.album_title || qm.title, pState.queueTracks[qi], false);
   }
   for (var pi = 0; pi < playlists.length; pi++) {
-    pushCover(getItemArt(playlists[pi]), playlists[pi].uri, playlists[pi].name);
+    pushCover(getItemArt(playlists[pi]), playlists[pi].uri, playlists[pi].name, null, true);
   }
 
   // Aktif sekmeye gore sol liste ogeleri
@@ -476,7 +492,7 @@ function VinylHomeApp() {
 
   return React.createElement(
     "div",
-    { className: "vh-root" + (pState.isPlaying ? "" : " vh-is-paused") },
+    { className: "vh-root" + (pState.isPlaying ? "" : " vh-is-paused") + (isSwapping ? " vh-is-swapping" : "") },
     React.createElement(
       "div",
       { className: "vh-topbar" },
@@ -538,7 +554,7 @@ function VinylHomeApp() {
         ),
         React.createElement(
           "div",
-          { className: "vh-tracklist" },
+          { className: "vh-tracklist" + (activeTab === 1 || activeTab === 2 ? " vh-is-sleeves" : "") },
           leftRows.map(function (row, i) {
             return React.createElement(
               "button",
@@ -549,7 +565,11 @@ function VinylHomeApp() {
                 onClick: row.onClick
               },
               React.createElement("span", { className: "vh-t-num" }, (i + 1 < 10 ? "0" : "") + (i + 1)),
-              React.createElement("img", { className: "vh-t-thumb", src: row.art || primaryArt, alt: "" }),
+              React.createElement(
+                "span",
+                { className: "vh-t-thumb-wrap" },
+                React.createElement("img", { className: "vh-t-thumb", src: row.art || primaryArt, alt: "" })
+              ),
               React.createElement("span", { className: "vh-t-tri" }, "▶"),
               React.createElement(
                 "span",
@@ -605,7 +625,15 @@ function VinylHomeApp() {
                 type: "button",
                 className: cls,
                 title: tile.title,
-                onClick: function () { if (tile.uri) navigateToUri(tile.uri); }
+                onClick: function () {
+                  if (idx === 0) {
+                    if (Spicetify.Player && typeof Spicetify.Player.togglePlay === "function") Spicetify.Player.togglePlay();
+                  } else if (tile.trackObj) {
+                    playTrackItem(tile.trackObj, false, pState.contextUri);
+                  } else if (tile.isPlaylist && tile.uri && Spicetify.Player && typeof Spicetify.Player.playUri === "function") {
+                    Spicetify.Player.playUri(tile.uri);
+                  }
+                }
               },
               React.createElement("img", { src: tile.art, alt: "" })
             );
