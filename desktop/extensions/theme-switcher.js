@@ -343,7 +343,7 @@
         sq.addEventListener("click", function () {
           var hist = window.Spicetify && Spicetify.Platform && Spicetify.Platform.History;
           if (!hist) return;
-          if (hist.location && hist.location.pathname === "/vinyl-home") hist.goBack();
+          if (hist.location && hist.location.pathname === "/vinyl-home") hist.push("/");
           else hist.push("/vinyl-home");
         });
         bar.insertBefore(sq, bar.firstChild);
@@ -404,7 +404,7 @@
         hq.addEventListener("click", function () {
           var hist = window.Spicetify && Spicetify.Platform && Spicetify.Platform.History;
           if (!hist) return;
-          if (hist.location && hist.location.pathname === "/cupid-player") hist.goBack();
+          if (hist.location && hist.location.pathname === "/cupid-player") hist.push("/");
           else hist.push("/cupid-player");
         });
         bar.insertBefore(hq, bar.firstChild);
@@ -441,7 +441,7 @@
         nq.addEventListener("click", function () {
           var hist = window.Spicetify && Spicetify.Platform && Spicetify.Platform.History;
           if (!hist) return;
-          if (hist.location && hist.location.pathname === "/neumorphic-player") hist.goBack();
+          if (hist.location && hist.location.pathname === "/neumorphic-player") hist.push("/");
           else hist.push("/neumorphic-player");
         });
         bar.insertBefore(nq, bar.firstChild);
