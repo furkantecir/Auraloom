@@ -364,9 +364,43 @@ function CupidPlayerApp() {
     });
   }
 
+  function toggleLang() {
+    var next = (loc.tabQueue === "Sıra") ? "en-US" : "tr-TR";
+    try {
+      window.localStorage.setItem("smt:locale", next);
+      window.dispatchEvent(new CustomEvent("smt:locale-changed", { detail: { locale: next } }));
+    } catch (_err) {}
+    setLoc(getLoc());
+  }
+
   return React.createElement(
     "div",
     { className: "cp-canvas" + (state.isPlaying ? "" : " cp-is-paused") },
+    React.createElement(
+      "button",
+      {
+        type: "button",
+        title: "TR / EN",
+        onClick: toggleLang,
+        style: {
+          position: "absolute",
+          top: "18px",
+          left: "18px",
+          zIndex: 12,
+          padding: "5px 11px",
+          borderRadius: "7px",
+          border: "2px solid #542134",
+          background: "#fae2e5",
+          color: "#542134",
+          fontFamily: "'Silkscreen','Consolas',monospace",
+          fontSize: "10.5px",
+          fontWeight: 800,
+          boxShadow: "2px 3px 0 #140610",
+          cursor: "pointer"
+        }
+      },
+      loc.tabQueue === "Sıra" ? "TR · EN" : "EN · TR"
+    ),
     React.createElement(
       "div",
       { className: "cp-desk-grid" },

@@ -524,7 +524,36 @@ function NeumorphicPlayerApp() {
     );
   }
 
+  function toggleLang() {
+    var next = (loc.modeDeck === "Oynatıcı") ? "en-US" : "tr-TR";
+    try {
+      window.localStorage.setItem("smt:locale", next);
+      window.dispatchEvent(new CustomEvent("smt:locale-changed", { detail: { locale: next } }));
+    } catch (_err) {}
+    setLoc(getLoc());
+  }
+
   return React.createElement("div", { className: "nm-canvas" + (st.playing ? "" : " nm-is-paused") },
+    React.createElement("button", {
+      type: "button",
+      title: "TR / EN",
+      onClick: toggleLang,
+      style: {
+        position: "absolute",
+        top: "16px",
+        left: "18px",
+        zIndex: 12,
+        padding: "6px 12px",
+        borderRadius: "999px",
+        border: "1px solid rgba(255,255,255,0.65)",
+        background: "linear-gradient(145deg,#e5eee9,#d2ddd8)",
+        color: "#23302c",
+        fontSize: "11px",
+        fontWeight: 800,
+        boxShadow: "-3px -3px 7px rgba(248,253,251,0.82), 4px 4px 9px rgba(136,154,147,0.34)",
+        cursor: "pointer"
+      }
+    }, loc.modeDeck === "Oynatıcı" ? "TR · EN" : "EN · TR"),
     React.createElement("section", { className: "nm-console", "aria-label": loc.playerTitle },
       React.createElement("div", { className: "nm-oct-anchor", "aria-hidden": "true" },
         React.createElement("div", { className: "nm-oct-wrap" },

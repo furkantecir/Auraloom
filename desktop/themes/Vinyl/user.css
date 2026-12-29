@@ -306,21 +306,40 @@ body {
   color: #faf8f4 !important;
 }
 
-/* Spicetify Marketplace icindeki sekme, arama ve sirala kutulari her zaman okunakli */
+/* Spicetify Marketplace icindeki sekme, arama, dropdown ve ayar butonlari her zaman okunakli */
 .marketplace-header,
 .marketplace-header-icon-button,
 .marketplace-tabBar-headerItemLink,
 .marketplace-search-bar,
 .marketplace-header select,
-.marketplace-header input {
+.marketplace-header input,
+.marketplace-sort-container button,
+.marketplace-sortBox button,
+.marketplace-dropdown {
   color: #141619 !important;
 }
 
 .marketplace-header select,
 .marketplace-header input,
-.marketplace-search-bar {
+.marketplace-search-bar,
+.marketplace-header-icon-button,
+.marketplace-header button:not(.marketplace-tabBar-active),
+.marketplace-sort-container button,
+.marketplace-sortBox button,
+.marketplace-dropdown,
+[class*="marketplace"] select,
+[class*="marketplace"] .main-dropDown-dropDown {
   background-color: #faf8f4 !important;
+  color: #141619 !important;
   border: 1px solid rgba(20, 22, 25, 0.22) !important;
+}
+
+.marketplace-header-icon-button svg,
+.marketplace-header button:not(.marketplace-tabBar-active) svg,
+.marketplace-sort-container svg,
+[class*="marketplace"] .main-dropDown-dropDown svg {
+  fill: #141619 !important;
+  color: #141619 !important;
 }
 
 .marketplace-tabBar-active,

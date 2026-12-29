@@ -515,13 +515,54 @@ function VinylHomeApp() {
 
   var displayHeaderName = playlists.length > 0 ? userInfo.name + " (" + playlists.length + ")" : userInfo.name;
 
+  function toggleLang() {
+    var cur = "en-US";
+    try {
+      var saved = window.localStorage.getItem("smt:locale");
+      if (saved === "tr-TR" || saved === "en-US") cur = saved;
+      else {
+        var spLoc = (window.Spicetify && Spicetify.Locale && typeof Spicetify.Locale.getLocale === "function" && Spicetify.Locale.getLocale()) || document.documentElement.lang || navigator.language || "";
+        if (String(spLoc).toLowerCase().indexOf("tr") === 0) cur = "tr-TR";
+      }
+      var next = cur === "tr-TR" ? "en-US" : "tr-TR";
+      window.localStorage.setItem("smt:locale", next);
+      window.dispatchEvent(new CustomEvent("smt:locale-changed", { detail: { locale: next } }));
+    } catch (_err) {}
+    setPState(readPlayerState());
+  }
+
+  var curLangCode = (loc.sideQueue === "A Yüzü") ? "TR" : "EN";
+
   return React.createElement(
     "div",
     { className: "vh-root" + (pState.isPlaying ? "" : " vh-is-paused") + (isSwapping ? " vh-is-swapping" : "") },
     React.createElement(
       "div",
       { className: "vh-topbar" },
-      React.createElement("div", { className: "vh-brand-left" }),
+      React.createElement(
+        "div",
+        { className: "vh-brand-left" },
+        React.createElement(
+          "button",
+          {
+            type: "button",
+            title: "TR / EN",
+            onClick: toggleLang,
+            style: {
+              padding: "4px 10px",
+              borderRadius: "999px",
+              border: "1px solid rgba(230,223,209,0.28)",
+              background: "rgba(25,28,34,0.88)",
+              color: "#f2ede4",
+              fontSize: "10.5px",
+              fontWeight: 700,
+              letterSpacing: "0.06em",
+              cursor: "pointer"
+            }
+          },
+          curLangCode === "TR" ? "TR · EN" : "EN · TR"
+        )
+      ),
       React.createElement("div", { className: "vh-brand-wordmark" }, "vinyl"),
       React.createElement(
         "div",
