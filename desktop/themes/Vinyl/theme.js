@@ -62,7 +62,8 @@ function VinylHomeApp() {
       noTrack: "Parça Seçilmedi",
       noArtist: "Dinlemeye başlamak için bir parça seçin",
       artworkModal: "Albüm Kapağı",
-      playlistSub: "Çalma Listesi"
+      playlistSub: "Çalma Listesi",
+      tracksUnit: " parça"
     },
     "en-US": {
       tabs: ["See All", "Playlists", "Recent Vinyls"],
@@ -85,7 +86,8 @@ function VinylHomeApp() {
       noTrack: "No Track Selected",
       noArtist: "Choose a track to start listening",
       artworkModal: "Album Artwork",
-      playlistSub: "Playlist"
+      playlistSub: "Playlist",
+      tracksUnit: " tracks"
     }
   };
 
@@ -734,7 +736,7 @@ function VinylHomeApp() {
           "div",
           { className: "vh-meta-divider" },
           trackDur ? React.createElement("div", { className: "vh-meta-cell" }, loc.durationLabel, React.createElement("strong", null, trackDur)) : null,
-          React.createElement("div", { className: "vh-meta-cell" }, loc.queueLabel, React.createElement("strong", null, Math.max(0, pState.queueTracks.length - 1) + " parça")),
+          React.createElement("div", { className: "vh-meta-cell" }, loc.queueLabel, React.createElement("strong", null, Math.max(0, pState.queueTracks.length - 1) + loc.tracksUnit)),
           pState.contextName ? React.createElement("div", { className: "vh-meta-cell" }, loc.contextLabel, React.createElement("strong", null, pState.contextName)) : null
         ),
         React.createElement("div", { className: "vh-info-heading" }, loc.info),
