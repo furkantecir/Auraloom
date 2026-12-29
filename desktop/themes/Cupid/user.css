@@ -356,6 +356,40 @@ body {
   transform: scale(1.06);
 }
 
+.main-playButton-PlayButton > span,
+.main-card-PlayButtonContainer button > span,
+.Root__main-view [data-testid="play-button"] > span {
+  background: transparent !important;
+  color: #fff7f8 !important;
+}
+
+.main-playButton-PlayButton svg,
+.main-card-PlayButtonContainer button svg,
+.Root__main-view [data-testid="play-button"] svg {
+  fill: #fff7f8 !important;
+  color: #fff7f8 !important;
+}
+
+/* Spicetify Marketplace okunabilirlik duzeltmesi */
+.marketplace-header select,
+.marketplace-header input,
+.marketplace-search-bar {
+  background-color: #fff4f5 !important;
+  color: #542134 !important;
+  border: 2px solid #542134 !important;
+}
+
+.marketplace-tabBar-active,
+.marketplace-tabBar-headerItemLink[aria-selected="true"] {
+  background-color: #542134 !important;
+  color: #fcebec !important;
+}
+
+.marketplace-card__tag,
+.marketplace-tag {
+  color: #fff7f8 !important;
+}
+
 /* ---------- 5. Album, Calma Listesi ve Profil (Retro Piksel Pencere Yapisi) ---------- */
 .Root__main-view section > div[style*="background-color"]:not(.main-entityHeader-container):not([class*="image"]),
 .Root__main-view [class*="actionBarBackground"],

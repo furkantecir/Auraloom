@@ -284,6 +284,57 @@ body {
 }
 
 /* Kart kapsayicisi: fiziksel derinlik + yumusak yukselme */
+.main-playButton-PlayButton,
+.main-card-PlayButtonContainer button,
+.Root__main-view [data-testid="play-button"] {
+  background-color: var(--v-crimson) !important;
+  color: #faf8f4 !important;
+  border-radius: 50% !important;
+}
+
+.main-playButton-PlayButton > span,
+.main-card-PlayButtonContainer button > span,
+.Root__main-view [data-testid="play-button"] > span {
+  background-color: var(--v-crimson) !important;
+  color: #faf8f4 !important;
+}
+
+.main-playButton-PlayButton svg,
+.main-card-PlayButtonContainer button svg,
+.Root__main-view [data-testid="play-button"] svg {
+  fill: #faf8f4 !important;
+  color: #faf8f4 !important;
+}
+
+/* Spicetify Marketplace icindeki sekme, arama ve sirala kutulari her zaman okunakli */
+.marketplace-header,
+.marketplace-header-icon-button,
+.marketplace-tabBar-headerItemLink,
+.marketplace-search-bar,
+.marketplace-header select,
+.marketplace-header input {
+  color: #141619 !important;
+}
+
+.marketplace-header select,
+.marketplace-header input,
+.marketplace-search-bar {
+  background-color: #faf8f4 !important;
+  border: 1px solid rgba(20, 22, 25, 0.22) !important;
+}
+
+.marketplace-tabBar-active,
+.marketplace-tabBar-headerItemLink[aria-selected="true"] {
+  background-color: #131518 !important;
+  color: #f2ede4 !important;
+}
+
+.marketplace-card__tag,
+.marketplace-tag {
+  color: #f2ede4 !important;
+}
+
+/* Kart kapsayicisi: fiziksel derinlik + yumusak yukselme */
 .main-card-card,
 .main-card-cardContainer {
   background-color: var(--v-cream-elevated) !important;

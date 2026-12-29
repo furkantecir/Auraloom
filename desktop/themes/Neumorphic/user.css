@@ -339,6 +339,20 @@ body {
   transform: scale(1.05);
 }
 
+.main-playButton-PlayButton > span,
+.main-card-PlayButtonContainer button > span,
+.Root__main-view [data-testid="play-button"] > span {
+  background: transparent !important;
+  color: #f3f8f6 !important;
+}
+
+.main-playButton-PlayButton svg,
+.main-card-PlayButtonContainer button svg,
+.Root__main-view [data-testid="play-button"] svg {
+  fill: #f3f8f6 !important;
+  color: #f3f8f6 !important;
+}
+
 /* ---------- 5. Album, Calma Listesi ve Profil (Yumusak Yuzey + Cam Hero) ---------- */
 .Root__main-view section > div[style*="background-color"]:not(.main-entityHeader-container):not([class*="image"]),
 .Root__main-view [class*="actionBarBackground"],
